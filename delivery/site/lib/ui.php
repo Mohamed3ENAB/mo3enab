@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const ASSET_V = '8';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
+const ASSET_V = '9';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
 
 /**
  * أيقونة من مجموعة Solar (CC BY 4.0 — 480 Design).
@@ -182,7 +182,8 @@ function topbar(string $title = '', bool $back = false): string {
     }
     $out .= '<a class="brand" href="' . url('') . '">'
           . '<span class="brand-mark">' . icon('logo', 19) . '</span>'
-          . '<span class="brand-tx">' . ($title !== '' ? e($title) : 'في السكة') . '</span></a>';
+          . '<span class="brand-tx">' . ($title !== '' ? e($title) : 'في السكة') . '</span>'
+          . '<span class="beta-tag" title="الموقع لسه في مرحلة تجريبية">تجريبي</span></a>';
 
     $out .= '<div class="tb-actions">';
     $out .= '<button type="button" class="tb-btn" data-sound-toggle aria-label="الصوت">'
@@ -204,17 +205,28 @@ function topbar(string $title = '', bool $back = false): string {
 function site_footer(): string {
     $phone = (string) cfg('support_phone');
     return '<footer class="foot">'
+      . '<p class="beta-note"><b>نسخة تجريبية.</b> الموقع لسه في مرحلة التجربة، فممكن تلاقي حاجات بتتغيّر أو بتتعدّل. '
+      . 'لو لقيت مشكلة أو عندك اقتراح، بلّغنا.</p>'
       . '<p><a href="' . url('join') . '">اشتغل معانا</a> · <a href="' . url('register') . '">حساب جديد</a>'
       . ' · <a href="' . url('login') . '">دخول</a></p>'
       . '<p><strong>في السكة</strong> خدمة مجتمعية مجانية بتعرض بيانات سواقين ومحلات في المنطقة عشان '
       . 'تسهّل التواصل. إحنا مش طرف في أي اتفاق بينك وبين السائق أو المحل، ومش بناخد عمولة، '
       . 'ومش بنحدد أسعار ملزمة، ومش مسؤولين عن جودة الخدمة أو أي خلاف.</p>'
       . '<p>«موثّق» معناها إننا شوفنا بطاقة ورخصة السائق. مش ضمان.</p>'
-      . ($phone ? '<p>لأي شكوى أو طلب حذف بياناتك: <a href="' . e(tel_link($phone)) . '">' . e($phone) . '</a></p>' : '')
+      . ($phone ? '<p>لأي شكوى أو طلب حذف بياناتك: <a href="' . e(wa_link($phone)) . '" target="_blank" rel="noopener">'
+          . 'راسلنا واتساب <bdi class="num-stars" dir="ltr">' . e(stars_phone($phone)) . '</bdi></a></p>' : '')
       . '<p class="credit small">الأيقونات من <a href="https://www.figma.com/community/file/1166831539721848736" '
       . 'target="_blank" rel="noopener noreferrer">Solar Icon Set</a> — 480 Design، رخصة '
       . '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>'
       . '</footer>';
+}
+
+/** توقيع وحقوق النشر — بيظهر في آخر كل صفحة. */
+function site_signature(): string {
+    return '<div class="signature">'
+      . '<p class="sig-by">تصميم وتطوير <b><bdi dir="ltr">MF.Enab</bdi></b> · <span class="sig-beta">نسخة تجريبية</span></p>'
+      . '<p class="sig-copy" dir="ltr">© ' . date('Y') . ' MF.Enab. All rights reserved.</p>'
+      . '</div>';
 }
 
 /**
@@ -346,6 +358,7 @@ function layout(string $title, string $body, array $opts = []): void {
 <a class="skip" href="#main">تخطّي للمحتوى</a>
 <?= $bar ? topbar($opts['bar_title'] ?? '', $back) : '' ?>
 <?= $body ?>
+<?= site_signature() ?>
 <?= $nav !== null ? bottom_nav($nav) : '' ?>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <?php if ($f): ?>

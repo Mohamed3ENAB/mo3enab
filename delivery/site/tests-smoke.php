@@ -163,6 +163,11 @@ ok('مفيش اعتماد على Google Fonts', !str_contains($r['body'], 'fonts
 ok('مفيش زرار تبديل الثيم', !str_contains($r['body'], 'data-theme-toggle'));
 ok('لون شريط المتصفح فاتح', str_contains($r['body'], '<meta name="theme-color" content="#F5F6F8">'));
 ok('صورة المشاركة متعرّفة (og:image)', (bool) preg_match('#<meta property="og:image" content="https?://[^"]+/assets/share\.jpg#', $r['body']));
+ok('علامة «تجريبي» جنب اسم الموقع', str_contains($r['body'], 'class="beta-tag"'));
+ok('تنبيه النسخة التجريبية في الفوتر', str_contains($r['body'], 'class="beta-note"'));
+ok('توقيع MF.Enab وحقوق النشر', str_contains($r['body'], 'class="signature"') && str_contains($r['body'], '© ' . date('Y') . ' MF.Enab'));
+require_once __DIR__ . '/lib/helpers.php';
+ok('الرقم بيتخفى بالنجوم', stars_phone('01012345678') === '010******78' && stars_phone('0101') === '****');
 $r = http("$BASE/assets/share.jpg");
 $info = @getimagesizefromstring($r['body']);
 ok('صورة المشاركة 1200×630', $info && $info[0] === 1200 && $info[1] === 630);

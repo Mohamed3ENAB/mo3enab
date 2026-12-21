@@ -97,6 +97,14 @@ function mask_phone(string $phone): string {
     return mb_substr($phone, 0, 4) . '••••' . mb_substr($phone, -2);
 }
 
+/** رقم مخفي بالنجوم للعرض بس: أول 3 وآخر رقمين (010******89). */
+function stars_phone(string $phone): string {
+    $d = preg_replace('/\D/', '', $phone);
+    $n = strlen($d);
+    if ($n <= 5) return str_repeat('*', $n);
+    return substr($d, 0, 3) . str_repeat('*', $n - 5) . substr($d, -2);
+}
+
 function valid_phone(string $p, int $min = 9, int $max = 11): bool {
     return (bool) preg_match('/^0\d{' . ($min - 1) . ',' . ($max - 1) . '}$/', $p);
 }

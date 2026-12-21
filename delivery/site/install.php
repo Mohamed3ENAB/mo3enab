@@ -233,5 +233,6 @@ $installedAlready = $hasAdmin && !$done;
 <?php endif; ?>
   </div>
 </main>
+<?= site_signature() ?>
 </body>
 </html>
