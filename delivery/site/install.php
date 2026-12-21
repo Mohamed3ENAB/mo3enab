@@ -161,7 +161,7 @@ $installedAlready = $hasAdmin && !$done;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تنصيب · في السكة</title>
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#FFF9F5">
+<meta name="theme-color" content="#F5F6F8">
 <link rel="stylesheet" href="assets/app.css?v=<?= ASSET_V ?>">
 <link rel="stylesheet" href="assets/theme.css?v=<?= ASSET_V ?>">
 </head>

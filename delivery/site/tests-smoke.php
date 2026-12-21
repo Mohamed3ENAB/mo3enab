@@ -141,12 +141,12 @@ $mf = json_decode($r['body'], true);
 ok('المانيفست JSON صح', is_array($mf) && ($mf['short_name'] ?? '') === 'في السكة');
 $r = http("$BASE/assets/icons/favicon.svg");
 ok('الـ favicon موجود', str_contains($r['body'], '<svg'));
-ok('المانيفست لونه فاتح زي الثيم', ($mf['theme_color'] ?? '') === '#FFF9F5' && ($mf['background_color'] ?? '') === '#FFF9F5');
+ok('المانيفست لونه فاتح زي الثيم', ($mf['theme_color'] ?? '') === '#F5F6F8' && ($mf['background_color'] ?? '') === '#F5F6F8');
 
 group('٣ب. الثيم والخطوط');
 $r = http("$BASE/assets/theme.css");
 ok('theme.css بيتحمّل', $r['code'] === 200 && str_contains($r['body'], '--brand'));
-ok('الثيم فاتح وفيه التدرج البرتقالي ← الوردي', str_contains($r['body'], 'color-scheme: light') && str_contains($r['body'], '#FF4F7B'));
+ok('الثيم فاتح وفيه التدرج البرتقالي', str_contains($r['body'], 'color-scheme: light') && str_contains($r['body'], '#F03C00'));
 ok('الحلقة اسمها pring مش ring (عشان ما تتصادمش مع صفحة الانتظار)', str_contains($r['body'], '.pring') && !preg_match('/^\.ring\s*\{/m', $r['body']));
 foreach (['readex-pro-arabic-400', 'hacen-samra', 'yr-speed'] as $f) {
     $r = http("$BASE/assets/fonts/$f.woff2");
@@ -161,7 +161,7 @@ $r = http("$BASE/");
 ok('الصفحة فيها طبقة الخلفية', str_contains($r['body'], 'class="app-bg"'));
 ok('مفيش اعتماد على Google Fonts', !str_contains($r['body'], 'fonts.googleapis.com'));
 ok('مفيش زرار تبديل الثيم', !str_contains($r['body'], 'data-theme-toggle'));
-ok('لون شريط المتصفح فاتح', str_contains($r['body'], '<meta name="theme-color" content="#FFF9F5">'));
+ok('لون شريط المتصفح فاتح', str_contains($r['body'], '<meta name="theme-color" content="#F5F6F8">'));
 ok('صورة المشاركة متعرّفة (og:image)', (bool) preg_match('#<meta property="og:image" content="https?://[^"]+/assets/share\.jpg#', $r['body']));
 $r = http("$BASE/assets/share.jpg");
 $info = @getimagesizefromstring($r['body']);

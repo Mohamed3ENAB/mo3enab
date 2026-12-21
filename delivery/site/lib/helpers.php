@@ -108,11 +108,11 @@ function valid_phone(string $p, int $min = 9, int $max = 11): bool {
  * بتتفرق في الدرجة بس عشان كل اسم يبان مختلف.
  */
 function avatar_bg(string $name): string {
-    // درجات من نفس عيلة التدرج البرتقالي ← الوردي عشان الأفاتار يمشي مع الثيم
+    // درجات البرتقالي بتاع التطبيق + رمادي غامق عشان الأفاتارات ما تبقاش كلها نفس اللون
     $pal = [
-        'linear-gradient(140deg,#FFA24A,#FF4F7B)', 'linear-gradient(140deg,#FFB067,#FF6A4D)',
-        'linear-gradient(140deg,#FF8A5C,#E8407A)', 'linear-gradient(140deg,#FFC078,#FF7A59)',
-        'linear-gradient(140deg,#FF7E6B,#D9437F)', 'linear-gradient(140deg,#FFAE5E,#F25C6E)',
+        'linear-gradient(140deg,#FF8A00,#F03C00)', 'linear-gradient(140deg,#FFA733,#FF5A00)',
+        'linear-gradient(140deg,#FF7A1A,#D93A00)', 'linear-gradient(140deg,#3A3F4B,#14161A)',
+        'linear-gradient(140deg,#FFB547,#FF6A00)', 'linear-gradient(140deg,#4B5160,#1F232B)',
     ];
     return $pal[abs(crc32($name)) % count($pal)];
 }

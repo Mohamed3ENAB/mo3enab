@@ -2,7 +2,7 @@
    الهدف: الصفحات تفتح بسرعة، ولو النت قطع تبان صفحة محترمة
    بدل شاشة الديناصور. مفيش كاش لأي صفحة فيها بيانات حساب. */
 
-const CACHE = 'sekka-v5';
+const CACHE = 'sekka-v6';
 const SHELL = [
   'offline.html', 'assets/app.css', 'assets/theme.css', 'assets/app.js',
   'assets/icons/favicon.svg',

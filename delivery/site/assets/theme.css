@@ -1,6 +1,6 @@
 @charset "utf-8";
 /* ============================================================
-   في السكة — ثيم النهار: أبيض دافي + زجاج لامع + تدرج برتقالي ← وردي
+   في السكة — ثيم النهار: أبيض دافي + زجاج لامع + تدرج برتقالي
    فوق صور القرية. بيتحمّل بعد app.css وبيعيد تعريف التوكنز.
    عايز تغيّر لون التطبيق كله؟ غيّر بلوك «اللون المميز» تحت وخلاص.
    ============================================================ */
@@ -31,37 +31,37 @@
 :root, :root[data-theme], :root:not([data-theme="light"]) {
   color-scheme: light;
 
-  /* 🟠 اللون المميز — غيّر من هنا بس */
-  --brand:      #FF6A4D;               /* نص التدرج: برتقالي مرجاني */
-  --brand-d:    #F0446E;               /* آخر التدرج: وردي */
-  --brand-l:    #FFB38A;               /* خوخي فاتح للمساحات الناعمة */
-  --brand-ink:  #D2383F;               /* 🔴 للنص الصغير: البرتقالي الأصلي على الأبيض تباينه ضعيف */
+  /* 🟠 اللون المميز (برتقالي التوصيل) — غيّر من هنا بس */
+  --brand:      #FF5A00;               /* البرتقالي الأساسي */
+  --brand-d:    #E63F00;               /* آخر التدرج: برتقالي محمّر */
+  --brand-l:    #FFB27A;               /* خوخي فاتح للمساحات الناعمة */
+  --brand-ink:  #C2410C;               /* 🔴 للنص الصغير: البرتقالي الأصلي على الأبيض تباينه ضعيف */
   --on-brand:   #FFFFFF;               /* نص الزرار المصمت */
-  --brand-grad: linear-gradient(135deg, #FFA24A 0%, #FF6A4D 48%, #FF4F7B 100%);
-  --brand-soft: rgba(255, 106, 77, .12);
-  --brand-rgb:  255, 106, 77;
-  --pink-rgb:   255, 79, 123;
+  --brand-grad: linear-gradient(135deg, #FF8A00 0%, #FF5A00 48%, #F03C00 100%);
+  --brand-soft: rgba(255, 90, 0, .12);
+  --brand-rgb:  255, 90, 0;
+  --hot-rgb:   240, 60, 0;
 
   /* الأسطح */
-  --bg:      #FFF9F5;
-  --bg-soft: #FFF1EA;
-  --card:    rgba(255, 255, 255, .74);
-  --glass:   rgba(255, 255, 255, .74);
+  --bg:      #F5F6F8;
+  --bg-soft: #ECEEF2;
+  --card:    rgba(255, 255, 255, .88);
+  --glass:   rgba(255, 255, 255, .88);
   --bar:     rgba(255, 255, 255, .80);
   --sheet:   rgba(255, 255, 255, .97);
-  --line:    rgba(40, 24, 40, .08);
-  --line2:   rgba(40, 24, 40, .14);
-  --fill:    rgba(40, 24, 40, .045);
+  --line:    rgba(16, 24, 40, .08);
+  --line2:   rgba(16, 24, 40, .14);
+  --fill:    rgba(16, 24, 40, .045);
   --rim:     rgba(255, 255, 255, .85);  /* الحافة البيضا اللامعة فوق الزجاج */
 
   /* النص */
-  --ink:  #1E1A2B;
-  --ink2: rgba(30, 26, 43, .64);
-  --ink3: rgba(30, 26, 43, .40);
+  --ink:  #14161A;
+  --ink2: rgba(20, 22, 26, .64);
+  --ink3: rgba(20, 22, 26, .40);
 
   /* الحالات (درجات تتقري على الأبيض) */
-  --accent:   #FF6A4D;
-  --accent-d: #F0446E;
+  --accent:   #FF5A00;
+  --accent-d: #E63F00;
   --good: #16A34A;
   --warn: #D97706;
   --bad:  #E11D48;
@@ -69,10 +69,10 @@
   --wa:   #25D366;
 
   /* الظلال: دافية وناعمة بدل الأسود */
-  --sh-1: 0 1px 2px rgba(80, 40, 50, .06), 0 4px 14px rgba(80, 40, 50, .06);
-  --sh-2: 0 12px 32px rgba(80, 40, 50, .10);
-  --sh-3: 0 22px 54px rgba(80, 40, 50, .16);
-  --sh-brand: 0 10px 26px rgba(var(--pink-rgb), .30);
+  --sh-1: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 14px rgba(16, 24, 40, .06);
+  --sh-2: 0 12px 32px rgba(16, 24, 40, .10);
+  --sh-3: 0 22px 54px rgba(16, 24, 40, .16);
+  --sh-brand: 0 10px 26px rgba(var(--hot-rgb), .30);
   --gloss: inset 0 1px 0 rgba(255, 255, 255, .95);
 
   /* الزجاج */
@@ -88,7 +88,7 @@
 }
 
 /* 🔴 الخلفية لازم تبقى على html مش body، وإلا خلفية الـ body هتغطي الصورة. */
-html { background: #FFF9F5; }
+html { background: #F5F6F8; }
 body { background: transparent; font-family: var(--font); color: var(--ink); }
 
 h1, h2, h3, .phead h1, .card > h2, .sec-h { font-family: var(--font-display); font-weight: 400; letter-spacing: -.2px; color: var(--ink); }
@@ -107,23 +107,21 @@ h1, h2, h3, .phead h1, .card > h2, .sec-h { font-family: var(--font-display); fo
 }
 
 /* ── طبقة الخلفية: صورة القرية + غسلة فاتحة + ألوان متدرجة ─── */
-.app-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #FFF9F5; }
+.app-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #F5F6F8; }
 .app-bg i {
   position: absolute; inset: 0; background-size: cover; background-position: center top;
   opacity: 0; transform: scale(1.04); transition: opacity .6s ease;
 }
 .app-bg i.on { opacity: 1; transform: none; transition: opacity .6s ease, transform 1.2s ease; }
-/* 🔴 فوق الصورة واضحة ومشرقة، وبتسيح لأبيض دافي قبل نص الشاشة عشان
-   الكروت والنص يتقروا. اللمعات البرتقالي والوردي بتكسر البياض تحت. */
+/* 🔴 فوق الصورة واضحة ومشرقة، وبتسيح لرمادي فاتح نضيف قبل نص الشاشة عشان
+   الكروت البيضا والنص يتقروا. لمعة برتقالي واحدة خفيفة بس — أكتر من كده
+   الخلفية بتبقى دافية زيادة ومش شكل تطبيق توصيل. */
 .app-bg::after {
   content: ''; position: absolute; inset: 0;
   background:
-    radial-gradient(70% 38% at 100% 4%,  rgba(255, 162, 74, .22), transparent 70%),
-    radial-gradient(70% 38% at 0% 12%,   rgba(var(--pink-rgb), .16), transparent 70%),
-    radial-gradient(60% 34% at 0% 88%,   rgba(255, 162, 74, .14), transparent 70%),
-    radial-gradient(60% 34% at 100% 70%, rgba(var(--pink-rgb), .11), transparent 70%),
-    linear-gradient(180deg, rgba(255,249,245,0) 0%, rgba(255,249,245,.22) 16%,
-                            rgba(255,249,245,.76) 36%, #FFF9F5 56%);
+    radial-gradient(60% 32% at 100% 0%, rgba(255, 138, 0, .14), transparent 70%),
+    linear-gradient(180deg, rgba(245,246,248,0) 0%, rgba(245,246,248,.22) 16%,
+                            rgba(245,246,248,.80) 36%, #F5F6F8 54%);
 }
 
 /* ── الزجاج اللامع ─────────────────────────────────────────── */
@@ -131,7 +129,7 @@ h1, h2, h3, .phead h1, .card > h2, .sec-h { font-family: var(--font-display); fo
 .livecard, .qt, .searchbox, .wait-card, .auth-card, .pick, .joincta, .note-box,
 .stat, .mr, .favlist li, .doclist li, .notifs li > *, .empty, .steps-list,
 .af-stage, .doc-drop, .toast {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .88) 0%, var(--glass) 60%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .96) 0%, var(--glass) 60%);
   -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
   border: 1px solid var(--rim);
   box-shadow: var(--gloss), 0 0 0 1px var(--line), var(--sh-2);
@@ -144,7 +142,7 @@ h1, h2, h3, .phead h1, .card > h2, .sec-h { font-family: var(--font-display); fo
   background: var(--bar);
   -webkit-backdrop-filter: var(--blur-bar); backdrop-filter: var(--blur-bar);
   border-color: var(--line);
-  box-shadow: 0 1px 0 var(--rim) inset, 0 6px 22px rgba(80, 40, 50, .07);
+  box-shadow: 0 1px 0 var(--rim) inset, 0 6px 22px rgba(16, 24, 40, .07);
 }
 .sheet, .askbox[open], details.rep[open] {
   background: var(--sheet);
@@ -175,7 +173,7 @@ input::placeholder, textarea::placeholder { color: var(--ink3); }
   background-image: linear-gradient(180deg, rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, 0) 52%), var(--brand-grad);
   color: var(--on-brand); font-weight: 700; border: 0;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), var(--sh-brand);
-  text-shadow: 0 1px 2px rgba(150, 30, 40, .25);
+  text-shadow: 0 1px 2px rgba(120, 40, 0, .25);
 }
 .btn.call svg, .btn.big:not(.ghost):not(.danger) svg { color: var(--on-brand); }
 .btn.ghost { background: rgba(255, 255, 255, .6); color: var(--ink); }
@@ -186,8 +184,8 @@ input::placeholder, textarea::placeholder { color: var(--ink3); }
 
 /* نبض توهج على الزرار الأهم */
 @keyframes goldGlow {
-  0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 0 rgba(var(--pink-rgb), .40), var(--sh-brand); }
-  60%      { box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 11px rgba(var(--pink-rgb), 0), var(--sh-brand); }
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 0 rgba(var(--hot-rgb), .40), var(--sh-brand); }
+  60%      { box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 11px rgba(var(--hot-rgb), 0), var(--sh-brand); }
 }
 .btn.glow { animation: goldGlow 2.4s ease-out infinite; }
 
@@ -209,7 +207,7 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
 :root a.qt, :root:not([data-theme="light"]) a.qt,
 :root a.pick, :root:not([data-theme="light"]) a.pick,
 :root a.livecard, :root:not([data-theme="light"]) a.livecard { color: var(--ink); }
-.brand-mark { background: var(--brand-grad); color: var(--on-brand); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 16px rgba(var(--pink-rgb), .28); }
+.brand-mark { background: var(--brand-grad); color: var(--on-brand); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 16px rgba(var(--hot-rgb), .28); }
 
 /* ── العناوين والأرقام العملاقة ────────────────────────────── */
 .phead h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.5px; text-shadow: 0 1px 14px rgba(255, 255, 255, .9); }
@@ -219,11 +217,11 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
 }
 .big-num.xl { font-size: 92px; }
 /* 🔴 مع النص المتدرج text-shadow بيتكتب فوق التدرج ويطفّيه، فالتوهج بـ drop-shadow */
-.big-num.lit { filter: drop-shadow(0 10px 22px rgba(var(--pink-rgb), .26)); }
+.big-num.lit { filter: drop-shadow(0 10px 22px rgba(var(--hot-rgb), .26)); }
 .big-num .u { font-size: .3em; letter-spacing: 0; color: var(--ink2); -webkit-text-fill-color: var(--ink2); }
 
 .st-v { color: var(--ink); font-weight: 700; }
-.stat.hero-stat .st-v { font-size: 46px; filter: drop-shadow(0 6px 14px rgba(var(--pink-rgb), .22)); }
+.stat.hero-stat .st-v { font-size: 46px; filter: drop-shadow(0 6px 14px rgba(var(--hot-rgb), .22)); }
 
 /* ── كارت الهيرو بصورة ─────────────────────────────────────── */
 /* الصورة واضحة ومشرقة، وتحت بس ستارة غامقة ناعمة عشان النص الأبيض يتقري */
@@ -233,13 +231,13 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
   display: flex; flex-direction: column; justify-content: flex-end;
   background-size: cover; background-position: center 28%;
   border: 1px solid var(--rim);
-  box-shadow: 0 0 0 1px var(--line), 0 22px 44px rgba(80, 40, 50, .20);
+  box-shadow: 0 0 0 1px var(--line), 0 22px 44px rgba(16, 24, 40, .20);
 }
 .hero-card::before {
   content: ''; position: absolute; inset: 0;
   /* 🔴 الستارة بتبدأ بدري (من 12%) لأن بلوك النص طويل (عنوان + سطر + تلات أرقام + زرار)
      والسطر البرتقالي الصغير فوقه كان بيضيع على الصورة المشرقة. لون محايد مش بنفسجي
-     عشان الصورة ما تاخدش مسحة وردي. */
+     عشان الصورة ما تاخدش مسحة لون. */
   background: linear-gradient(180deg, rgba(14,12,16,0) 0%, rgba(14,12,16,.10) 12%,
                                       rgba(14,12,16,.50) 34%, rgba(14,12,16,.80) 62%, rgba(14,12,16,.90) 100%);
 }
@@ -247,7 +245,7 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
 .hc-top { position: absolute; top: 12px; inset-inline: 12px; display: flex;
   justify-content: space-between; align-items: center; gap: 8px; z-index: 2; }
 .hc-body { padding: 16px; color: #fff; }
-.hc-kicker { color: #FFB98F; font-weight: 700; font-size: 13px; letter-spacing: .3px; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.hc-kicker { color: #FFB27A; font-weight: 700; font-size: 13px; letter-spacing: .3px; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
 .hc-title { font-family: var(--font-display); font-size: 30px; font-weight: 400; line-height: 1.15;
   margin: 4px 0 2px; color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
 .hc-sub { color: rgba(255, 255, 255, .86); font-size: 14px; margin: 0; }
@@ -260,7 +258,7 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
 .glass-pill.brand { background: var(--brand-grad); color: #fff; border-color: transparent;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 16px rgba(var(--pink-rgb), .35); }
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 16px rgba(var(--hot-rgb), .35); }
 .glass-pill svg { width: 14px; height: 14px; }
 
 /* ثلاثي الأرقام (جوّه كارت الهيرو فوق الستارة الغامقة) */
@@ -272,13 +270,13 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
 .stat-trio > div { background: rgba(255, 255, 255, .12); padding: 10px 6px; text-align: center;
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .stat-trio b { display: block; font-size: 25px; color: #fff; line-height: 1.05; }
-.stat-trio > div.lit b { color: #FFC59E; }
+.stat-trio > div.lit b { color: #FFB27A; }
 .stat-trio span { font-size: 11.5px; color: rgba(255, 255, 255, .8); }
 
 /* ── شريط المراحل المتوهج ──────────────────────────────────── */
 .seg-steps { display: flex; gap: 4px; margin: 10px 0 6px; }
-.seg-steps i { flex: 1; height: 5px; border-radius: 5px; background: rgba(40, 24, 40, .09); }
-.seg-steps i.on { background: var(--brand-grad); box-shadow: 0 2px 8px rgba(var(--pink-rgb), .35); }
+.seg-steps i { flex: 1; height: 5px; border-radius: 5px; background: rgba(16, 24, 40, .09); }
+.seg-steps i.on { background: var(--brand-grad); box-shadow: 0 2px 8px rgba(var(--hot-rgb), .35); }
 .seg-labels { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink3); }
 .seg-labels b { color: var(--brand-ink); font-weight: 650; }
 
@@ -290,14 +288,14 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
   width: 120px; height: 120px; border-radius: 50%; margin: 0 auto; position: relative;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; line-height: 1;
-  background: conic-gradient(#FFA24A 0%, #FF4F7B calc(var(--v) * 1%), rgba(40, 24, 40, .08) 0);
-  filter: drop-shadow(0 8px 16px rgba(var(--pink-rgb), .16));
+  background: conic-gradient(#FF8A00 0%, #F03C00 calc(var(--v) * 1%), rgba(16, 24, 40, .08) 0);
+  filter: drop-shadow(0 8px 16px rgba(var(--hot-rgb), .16));
 }
 /* 🔴 المحتوى كله في flex عمودي متمركز فعليًا عشان الرقم والكلمة يقعدوا في
    نص الدايرة مش فوق وتحت على الإطار، والفتحة ::before تحت النص (z-index). */
 .pring::before {
   content: ''; position: absolute; inset: var(--hole); border-radius: 50%;
-  background: #fff; box-shadow: inset 0 2px 6px rgba(80, 40, 50, .08); z-index: 0;
+  background: #fff; box-shadow: inset 0 2px 6px rgba(16, 24, 40, .08); z-index: 0;
 }
 .pring > * { position: relative; z-index: 1; }
 .pring b { display: block; font-size: 32px; line-height: 1; padding-bottom: .04em; }
@@ -310,17 +308,17 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
 .pring.sm span { font-size: 10px; margin-top: 3px; max-width: calc(100% - 34px); }
 
 /* ── Segmented ─────────────────────────────────────────────── */
-.seg { display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: rgba(40, 24, 40, .06); }
+.seg { display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: rgba(16, 24, 40, .06); }
 .seg button, .seg a { flex: 1; border: 0; border-radius: 99px; padding: 8px 10px; font: inherit;
   font-size: .86rem; font-weight: 600; color: var(--ink2); background: none; text-align: center; }
-.seg button.on, .seg a.on { background: var(--brand-grad); color: #fff; box-shadow: 0 4px 12px rgba(var(--pink-rgb), .3); }
+.seg button.on, .seg a.on { background: var(--brand-grad); color: #fff; box-shadow: 0 4px 12px rgba(var(--hot-rgb), .3); }
 
 /* ── شيبس الحالة ───────────────────────────────────────────── */
 .badge.good { background: rgba(22, 163, 74, .12);  color: #15803D; border-color: transparent; }
 .badge.warn { background: rgba(217, 119, 6, .14);  color: #B45309; border-color: transparent; }
 .badge.bad  { background: rgba(225, 29, 72, .11);  color: #BE123C; border-color: transparent; }
 .badge.info { background: rgba(37, 99, 235, .11);  color: #1D4ED8; border-color: transparent; }
-.badge.muted{ background: rgba(40, 24, 40, .06);   color: var(--ink2); border-color: transparent; }
+.badge.muted{ background: rgba(16, 24, 40, .06);   color: var(--ink2); border-color: transparent; }
 
 .state.on  { color: var(--good); }
 .state.off { color: var(--ink3); }
@@ -329,7 +327,7 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
 /* ── التاب بار ─────────────────────────────────────────────── */
 .nav a { color: var(--ink3); }
 .nav a[aria-current="page"] { color: var(--brand-ink); }
-.nav a[aria-current="page"] .nav-ic { color: var(--brand); filter: drop-shadow(0 3px 8px rgba(var(--pink-rgb), .45)); }
+.nav a[aria-current="page"] .nav-ic { color: var(--brand); filter: drop-shadow(0 3px 8px rgba(var(--hot-rgb), .45)); }
 
 /* ── صفوف القوائم بصورة مصغّرة ─────────────────────────────── */
 .listrow { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; }
@@ -355,31 +353,31 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
   background: var(--brand-soft);
 }
 .qt { color: var(--ink); }
-.qt .qt-ic { background: linear-gradient(135deg, rgba(255,162,74,.18), rgba(var(--pink-rgb),.16)); color: var(--brand-ink); }
+.qt .qt-ic { background: linear-gradient(135deg, rgba(255,138,0,.18), rgba(var(--hot-rgb),.16)); color: var(--brand-ink); }
 .stat .st-ic, .stat.b .st-ic, .stat.c .st-ic, .stat.d .st-ic { color: var(--brand); }
 .pick-ic, .pick-ic.c-cust, .pick-ic.c-drv, .pick-ic.c-shop,
 .step-badge.c-cust, .step-badge.c-drv, .step-badge.c-shop {
-  background: linear-gradient(135deg, rgba(255,162,74,.18), rgba(var(--pink-rgb),.16)); color: var(--brand-ink);
+  background: linear-gradient(135deg, rgba(255,138,0,.18), rgba(var(--hot-rgb),.16)); color: var(--brand-ink);
 }
 
 /* ── لمسات ─────────────────────────────────────────────────── */
 .hero, .dash-hero, .admin-hero, .auth-art { background: transparent; }
 .vbadge { background: var(--brand-grad); color: #fff; box-shadow: 0 0 0 2px #fff; }
-.avatar { box-shadow: 0 0 0 2px #fff, 0 4px 12px rgba(80, 40, 50, .12); }
+.avatar { box-shadow: 0 0 0 2px #fff, 0 4px 12px rgba(16, 24, 40, .12); }
 .stars-row svg { color: #FFB020; }
-.stars-row svg.off { color: rgba(40, 24, 40, .14); }
+.stars-row svg.off { color: rgba(16, 24, 40, .14); }
 .msg.ok  { background: rgba(22, 163, 74, .09);  color: #15803D; border-color: rgba(22, 163, 74, .22); }
 .msg.bad { background: rgba(225, 29, 72, .08);  color: #BE123C; border-color: rgba(225, 29, 72, .22); }
-.note-box { background: linear-gradient(135deg, rgba(255,162,74,.10), rgba(var(--pink-rgb),.08)); border-color: rgba(var(--brand-rgb), .22); }
+.note-box { background: linear-gradient(135deg, rgba(255,138,0,.10), rgba(var(--hot-rgb),.08)); border-color: rgba(var(--brand-rgb), .22); }
 .note-box svg { color: var(--brand); }
 .qt-ic, .rc-ic, .st-ic, .dl-ic, .nf-ic, .phead-ic { color: var(--brand); }
-.empty-ic { color: var(--brand); background: linear-gradient(135deg, rgba(255,162,74,.16), rgba(var(--pink-rgb),.14)); }
+.empty-ic { color: var(--brand); background: linear-gradient(135deg, rgba(255,138,0,.16), rgba(var(--hot-rgb),.14)); }
 .switch-row input:checked + .sw { background: var(--brand-grad); }
 .tbl th { color: var(--brand-ink); }
 .chat li.me p { background: var(--brand-grad); color: #fff; }
 .chat li.them p { background: rgba(255, 255, 255, .9); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
 .steps li.on i { background: var(--brand-grad); color: #fff; }
-.af-ring { box-shadow: 0 0 0 2px var(--brand), 0 0 24px rgba(var(--pink-rgb), .25); }
+.af-ring { box-shadow: 0 0 0 2px var(--brand), 0 0 24px rgba(var(--hot-rgb), .25); }
 .doc-drop.has { border-color: var(--brand); background: rgba(var(--brand-rgb), .07); }
 
 /* ── الحركة ────────────────────────────────────────────────── */
@@ -413,7 +411,7 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
 .big-wrap .lede { display: block; margin-top: 4px; color: var(--ink2); }
 
 /* الأفاتار بالحروف: نص أبيض على التدرج */
-.avatar:not(.photo) { color: #fff; font-weight: 700; text-shadow: 0 1px 2px rgba(120, 30, 40, .25); }
+.avatar:not(.photo) { color: #fff; font-weight: 700; text-shadow: 0 1px 2px rgba(120, 40, 0, .25); }
 /* الرقم في صندوق الاتصال */
 .telbox .num { color: var(--brand-ink); }
 .tb-call { background: var(--brand-grad); color: #fff; }
@@ -424,9 +422,21 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
 .stat::after,
 .stat.a::after, .stat.b::after, .stat.c::after, .stat.d::after {
   background: radial-gradient(circle at 50% 50%,
-    rgba(255, 162, 74, .55) 0%, rgba(var(--pink-rgb), .25) 45%, rgba(var(--pink-rgb), 0) 72%);
+    rgba(255, 138, 0, .55) 0%, rgba(var(--hot-rgb), .25) 45%, rgba(var(--hot-rgb), 0) 72%);
   opacity: .35; width: 100px; height: 100px; inset-inline-end: -32px; top: -32px;
 }
 
 /* رقم واحد لوحده بـ Readex عشان يتقري من غير لبس (شوف big_num في lib/ui.php) */
 .big-num.solo { font-family: var(--font); font-weight: 700; letter-spacing: -.02em; }
+
+/* ── كروت بيضا وأيقونة برتقاني (ستايل تطبيقات التوصيل) ─────── */
+/* 🔴 كلاسات الخدمة (.b-tuktuk ...) بتدّي خلفية برتقالي فاتح؛ ده مظبوط للشيبس
+   الصغيرة بس. على كارت كامل (الخدمات السريعة وكروت الأسعار) بيبقى الكارت كله
+   خوخي، فالكارت يرجع أبيض واللون يفضل في مربع الأيقونة بس. */
+.qt[class*="b-"], .ratecard[class*="b-"] {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .96) 0%, var(--glass) 60%);
+  color: var(--ink);
+}
+.ratecard .rc-ic { background: var(--brand-soft); color: var(--brand); }
+/* البقعة اللي في ركن كروت الأرقام: اتشالت — الكارت الأبيض النضيف أوضح */
+.stat::after, .stat.a::after, .stat.b::after, .stat.c::after, .stat.d::after { display: none; }

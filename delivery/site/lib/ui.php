@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const ASSET_V = '6';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
+const ASSET_V = '7';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
 
 /**
  * أيقونة من مجموعة Solar (CC BY 4.0 — 480 Design).
@@ -314,7 +314,7 @@ function layout(string $title, string $body, array $opts = []): void {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e($t) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
-<meta name="theme-color" content="#FFF9F5">
+<meta name="theme-color" content="#F5F6F8">
 <meta name="format-detection" content="telephone=no">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
