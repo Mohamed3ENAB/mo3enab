@@ -168,6 +168,7 @@ ok('تنبيه النسخة التجريبية في الفوتر', str_contains(
 ok('توقيع MF.Enab وحقوق النشر', str_contains($r['body'], 'class="signature"') && str_contains($r['body'], '© ' . date('Y') . ' MF.Enab'));
 require_once __DIR__ . '/lib/helpers.php';
 ok('الرقم بيتخفى بالنجوم', stars_phone('01012345678') === '010******78' && stars_phone('0101') === '****');
+ok('حقوق الأيقونات في كود الصفحة مش في الفوتر', str_contains($r['body'], '<!-- Icons: Solar Icon Set') && !str_contains($r['body'], 'class="credit'));
 $r = http("$BASE/assets/share.jpg");
 $info = @getimagesizefromstring($r['body']);
 ok('صورة المشاركة 1200×630', $info && $info[0] === 1200 && $info[1] === 630);

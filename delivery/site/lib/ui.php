@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const ASSET_V = '9';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
+const ASSET_V = '10';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
 
 /**
  * أيقونة من مجموعة Solar (CC BY 4.0 — 480 Design).
@@ -215,9 +215,6 @@ function site_footer(): string {
       . '<p>«موثّق» معناها إننا شوفنا بطاقة ورخصة السائق. مش ضمان.</p>'
       . ($phone ? '<p>لأي شكوى أو طلب حذف بياناتك: <a href="' . e(wa_link($phone)) . '" target="_blank" rel="noopener">'
           . 'راسلنا واتساب <bdi class="num-stars" dir="ltr">' . e(stars_phone($phone)) . '</bdi></a></p>' : '')
-      . '<p class="credit small">الأيقونات من <a href="https://www.figma.com/community/file/1166831539721848736" '
-      . 'target="_blank" rel="noopener noreferrer">Solar Icon Set</a> — 480 Design، رخصة '
-      . '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>'
       . '</footer>';
 }
 
@@ -323,6 +320,7 @@ function layout(string $title, string $body, array $opts = []): void {
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!-- Icons: Solar Icon Set by 480 Design — CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e($t) ?></title>
 <meta name="description" content="<?= e($desc) ?>">

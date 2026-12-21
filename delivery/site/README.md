@@ -168,6 +168,9 @@ JPEG، من 60 لـ 150 كيلو، وضيف اسمها في `BG_FILES` في `lib
 ### الأيقونات
 
 من مكتبة **Solar** (Line Duotone للعادي، Bold Duotone للتاب النشط).
+
+**الحقوق:** Solar Icon Set — 480 Design، رخصة [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+الرخصة بتطلب ذكر المصدر، وهو مكتوب هنا وفي تعليق جوّه كود كل صفحة (`<head>`)، فمتشيلوش من الاتنين.
 `lib/icons.php` بيتولّد من `delivery/tools/build-icons-solar.cjs`:
 
 ```bash
