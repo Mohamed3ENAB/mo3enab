@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const ASSET_V = '7';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
+const ASSET_V = '8';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
 
 /**
  * أيقونة من مجموعة Solar (CC BY 4.0 — 480 Design).

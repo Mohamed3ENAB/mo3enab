@@ -322,7 +322,11 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
 
 .state.on  { color: var(--good); }
 .state.off { color: var(--ink3); }
-.card.prov.is-live::before { background: var(--brand-grad); }
+/* 🔴 لمعة ناعمة في الركن بس. كانت var(--brand-grad) والـ ::before ده inset:0،
+   فكارت السائق المتاح كان بيتملي برتقالي كله والكلام مايتقريش. */
+.card.prov.is-live::before {
+  background: radial-gradient(240px 90px at 90% 0, rgba(var(--brand-rgb), .13), transparent 70%);
+}
 
 /* ── التاب بار ─────────────────────────────────────────────── */
 .nav a { color: var(--ink3); }
