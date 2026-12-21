@@ -107,13 +107,26 @@ ob_start(); ?>
     <form method="post" class="inline">
       <?= csrf_field() ?><input type="hidden" name="do" value="avail">
       <input type="hidden" name="v" value="<?= $live ? '0' : '1' ?>">
-      <button class="btn <?= $live ? 'ghost' : 'call' ?> big" data-sfx="<?= $live ? 'tap' : 'ok' ?>">
+      <button class="btn <?= $live ? 'ghost' : 'call glow' ?> big" data-sfx="<?= $live ? 'tap' : 'ok' ?>">
         <?= icon($live ? 'sleep' : 'bolt', 18) ?> <?= $live ? 'اقفل التوفر' : 'افتح التوفر' ?>
       </button>
     </form>
   </section>
 
-  <div class="stats">
+  <div class="card center">
+    <?= big_num($st['open'], $st['open'] ? 'طلب مفتوح مستنّي سائق' : 'مفيش طلبات مفتوحة دلوقتي', '', true) ?>
+    <?php
+    // حلقتين: متوسط التقييم واكتمال المستندات
+    $docsHave = count(array_filter(['national_id','license','vehicle_license'], fn($k) => isset($docs[$k])));
+    $stars    = (float) ($st['stars'] ?: 0);
+    ?>
+    <div class="rings-row">
+      <?= ring((int) round($stars / 5 * 100), $stars ? (string) $stars : '—', 'تقييمك', true) ?>
+      <?= ring((int) round($docsHave / 3 * 100), $docsHave . '/3', 'مستنداتك', true) ?>
+    </div>
+  </div>
+
+  <div class="stats stagger">
     <?= stat_card('طلبات مفتوحة', $st['open'], 'board', 'a') ?>
     <?= stat_card('استلمتها', $st['taken'], 'check', 'b') ?>
     <?= stat_card('خلصت', $st['done'], 'bolt', 'c') ?>
@@ -125,7 +138,7 @@ ob_start(); ?>
     <?php if (!$feed): ?>
       <?= empty_state('مفيش طلبات دلوقتي', 'أول ما حد يطلب هتلاقيه هنا. سيب التوفر مفتوح.', 'board') ?>
     <?php else: ?>
-      <div class="cards">
+      <div class="cards stagger">
         <?php foreach ($feed as $r) echo request_card($r, true, $p, url('dashboard/driver')); ?>
       </div>
     <?php endif; ?>
@@ -186,7 +199,7 @@ ob_start(); ?>
   <section class="card">
     <h2><?= icon('idcard', 18) ?> مستنداتي</h2>
     <p class="muted small">محدش بيشوف الصور دي غير الإدارة. لو الإدارة طلبت صورة أوضح، غيّرها من هنا.</p>
-    <ul class="doclist">
+    <ul class="doclist stagger">
       <?php foreach (['national_id', 'license', 'vehicle_license'] as $kind):
         $have = $docs[$kind] ?? null; ?>
         <li>
@@ -223,4 +236,4 @@ ob_start(); ?>
 
 </main>
 <?php
-layout('داش بورد السائق', (string) ob_get_clean(), ['nav' => 'dashboard/driver']);
+layout('داش بورد السائق', (string) ob_get_clean(), ['nav' => 'dashboard/driver', 'bg' => 'drivers']);

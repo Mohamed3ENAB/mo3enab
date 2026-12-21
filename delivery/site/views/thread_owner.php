@@ -4,7 +4,7 @@ declare(strict_types=1);
 $r = $token ? request_by_token($token) : null;
 if (!$r) { http_response_code(404); layout('مش موجود',
     '<main class="wrap page" id="main">' . empty_state('اللينك دا مش شغال', 'يمكن الطلب انتهى أو اتلغى.', 'search', 'لوحة الطلبات', url('requests')) . '</main>',
-    ['nav' => 'requests']); return; }
+    ['nav' => 'requests', 'bg' => 'requests']); return; }
 
 $msg = null; $err = null;
 
@@ -89,4 +89,4 @@ ob_start(); ?>
   <?= site_footer() ?>
 </main>
 <?php
-layout('طلبك', (string) ob_get_clean(), ['nav' => 'requests', 'back' => true]);
+layout('طلبك', (string) ob_get_clean(), ['nav' => 'requests', 'back' => true, 'bg' => 'requests']);

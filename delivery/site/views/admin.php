@@ -178,7 +178,17 @@ ob_start(); ?>
   <?= flash($msg, $err) ?>
 
 <?php if ($section === 'overview'): ?>
-  <div class="stats">
+  <?php if ($section === 'overview'): ?>
+  <div class="card center">
+    <?= big_num($st['pending'], $st['pending'] ? 'طلب انضمام مستنّي مراجعتك' : 'مفيش طلبات مستنية مراجعة', '', true) ?>
+    <div class="rings-row">
+      <?= ring($st['users'] ? (int) round($st['live'] / max(1, $st['drivers']) * 100) : 0, (string) $st['live'], 'متاح دلوقتي', true) ?>
+      <?= ring($st['users'] ? (int) round($st['customers'] / max(1, $st['users']) * 100) : 0, (string) $st['users'], 'حساب', true) ?>
+    </div>
+  </div>
+  <?php endif; ?>
+
+  <div class="stats stagger">
     <?= stat_card('سواقين', $st['drivers'], 'tuktuk', 'a') ?>
     <?= stat_card('متاح دلوقتي', $st['live'], 'bolt', 'b') ?>
     <?= stat_card('محلات', $st['places'], 'store', 'c') ?>
@@ -540,4 +550,4 @@ ob_start(); ?>
 
 </main>
 <?php
-layout('لوحة الإدارة', (string) ob_get_clean(), ['nav' => 'admin']);
+layout('لوحة الإدارة', (string) ob_get_clean(), ['nav' => 'admin', 'bg' => 'admin']);

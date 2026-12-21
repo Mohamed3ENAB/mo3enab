@@ -1,19 +1,22 @@
 <?php
 declare(strict_types=1);
 
-const ASSET_V = '3';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
+const ASSET_V = '6';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
 
-function icon(string $name, int $size = 22, string $class = ''): string {
+/**
+ * أيقونة من مجموعة Solar (CC BY 4.0 — 480 Design).
+ * الشكل المحفوظ: 'اسم' => [خطي, مصمت, viewBox] — والـ viewBox بيتقرا
+ * لكل أيقونة لوحدها عشان أي مقاس غير 24 يرسم مظبوط.
+ * $solid = النسخة المصمتة (Bold Duotone) للتاب النشط والأزرار المهمة.
+ */
+function icon(string $name, int $size = 22, string $class = '', bool $solid = false): string {
     static $d = null;
     if ($d === null) $d = require __DIR__ . '/icons.php';
     if (!isset($d[$name])) return '';
-    [$path, $fill, $sw] = $d[$name];
+    [$line, $bold, $box] = $d[$name];
     $c = $class ? ' class="' . e($class) . '"' : '';
-    if ($fill) {
-        return "<svg{$c} width=\"$size\" height=\"$size\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\">$path</svg>";
-    }
-    return "<svg{$c} width=\"$size\" height=\"$size\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" "
-         . "stroke-width=\"$sw\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">$path</svg>";
+    return "<svg{$c} width=\"$size\" height=\"$size\" viewBox=\"$box\" aria-hidden=\"true\">"
+         . ($solid ? $bold : $line) . '</svg>';
 }
 
 function bubble_class(string $key): string {
@@ -163,8 +166,9 @@ function bottom_nav(string $current): string {
     foreach ($items as [$path, $label, $ic]) {
         $key = $path === '' ? 'home' : $path;
         $cur = $key === $current ? ' aria-current="page"' : '';
+        // التاب النشط بأيقونة مصمتة + توهج
         $out .= '<li><a href="' . url($path) . '"' . $cur . ' data-sfx="tap">'
-              . '<span class="nav-ic">' . icon($ic, 22, 'ic') . '</span>' . e($label) . '</a></li>';
+              . '<span class="nav-ic">' . icon($ic, 22, 'ic', $key === $current) . '</span>' . e($label) . '</a></li>';
     }
     return $out . '</ul><span class="nav-glow" aria-hidden="true"></span></nav>';
 }
@@ -184,14 +188,10 @@ function topbar(string $title = '', bool $back = false): string {
     $out .= '<button type="button" class="tb-btn" data-sound-toggle aria-label="الصوت">'
           . '<span data-sound-on hidden>' . icon('sound', 19) . '</span>'
           . '<span data-sound-off>' . icon('mute', 19) . '</span></button>';
-    $out .= '<button type="button" class="tb-btn" data-theme-toggle aria-label="الوضع الليلي">'
-          . '<span data-theme-dark>' . icon('moon', 19) . '</span>'
-          . '<span data-theme-light hidden>' . icon('sun', 19) . '</span></button>';
-
     if ($u) {
         $n = unread_count($u['id']);
         $out .= '<a class="tb-btn bell" href="' . dash_url($u['role']) . '#notifs" aria-label="الإشعارات">'
-              . icon('bell', 19) . ($n ? '<i class="dot">' . ($n > 9 ? '٩+' : $n) . '</i>' : '') . '</a>';
+              . icon('bell', 19) . ($n ? '<i class="dot">' . ($n > 9 ? '9+' : $n) . '</i>' : '') . '</a>';
         $out .= '<a class="tb-me" href="' . dash_url($u['role']) . '">'
               . avatar($u['name'], $u['avatar_id'], false, 30) . '</a>';
     } else {
@@ -211,15 +211,97 @@ function site_footer(): string {
       . 'ومش بنحدد أسعار ملزمة، ومش مسؤولين عن جودة الخدمة أو أي خلاف.</p>'
       . '<p>«موثّق» معناها إننا شوفنا بطاقة ورخصة السائق. مش ضمان.</p>'
       . ($phone ? '<p>لأي شكوى أو طلب حذف بياناتك: <a href="' . e(tel_link($phone)) . '">' . e($phone) . '</a></p>' : '')
+      . '<p class="credit small">الأيقونات من <a href="https://www.figma.com/community/file/1166831539721848736" '
+      . 'target="_blank" rel="noopener noreferrer">Solar Icon Set</a> — 480 Design، رخصة '
+      . '<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>'
       . '</footer>';
 }
 
 /**
+ * صورة خلفية الشاشة. كل شاشة ليها صورة ثابتة، والشاشات المتقاربة
+ * بتشارك نفس الصورة عشان الحجم يفضل صغير.
+ */
+const BG_FILES = ['home', 'drivers', 'shops', 'requests', 'prices', 'join', 'account', 'admin'];
+
+function bg_for(array $opts): string {
+    $name = $opts['bg'] ?? 'home';
+    if (!in_array($name, BG_FILES, true)) $name = 'home';
+    return $name . '.jpg';
+}
+
+/** حبّة زجاج صغيرة — بتتحط فوق كارت الهيرو. */
+function glass_pill(string $text, string $ic = '', bool $brand = false): string {
+    return '<span class="glass-pill' . ($brand ? ' brand' : '') . '">'
+         . ($ic ? icon($ic, 14, '', $brand) : '') . e($text) . '</span>';
+}
+
+/**
+ * كارت الهيرو: صورة بملء الكارت + حبوب فوق + سطر بلون البراند +
+ * عنوان كبير + وصف + ثلاثي أرقام + زرار عريض.
+ * $trio: [['قيمة','لِيبل', مضيّة؟], ...]
+ */
+function hero_card(array $o): string {
+    $bg = url('assets/bg/' . bg_for(['bg' => $o['bg'] ?? 'home']));
+    $pos = $o['pos'] ?? 'center 28%';
+    $out = '<section class="hero-card" style="background-image:url(\'' . e($bg) . '\');background-position:' . e($pos) . '">';
+
+    if (!empty($o['pills'])) {
+        $out .= '<div class="hc-top">' . implode('', $o['pills']) . '</div>';
+    }
+    $out .= '<div class="hc-body">';
+    if (!empty($o['kicker'])) $out .= '<p class="hc-kicker">' . e($o['kicker']) . '</p>';
+    $out .= '<h1 class="hc-title">' . e($o['title']) . '</h1>';
+    if (!empty($o['sub'])) $out .= '<p class="hc-sub">' . e($o['sub']) . '</p>';
+
+    if (!empty($o['trio'])) {
+        $out .= '<div class="stat-trio">';
+        foreach ($o['trio'] as [$v, $l, $lit]) {
+            $out .= '<div class="' . ($lit ? 'lit' : '') . '"><b data-count="' . e((string) $v) . '">'
+                  . e((string) $v) . '</b><span>' . e($l) . '</span></div>';
+        }
+        $out .= '</div>';
+    }
+    if (!empty($o['cta'])) $out .= $o['cta'];
+    return $out . '</div></section>';
+}
+
+/** رقم عملاق بخط YR Speed. */
+function big_num(string|int $value, string $label = '', string $unit = '', bool $xl = false): string {
+    // 🔴 YR Speed خط رياضي مايل: «1,850» بيتقري عادي، لكن رقم واحد لوحده («0» أو «1»)
+    //    بيبقى شكل مجرّد من غير سياق. فالرقم اللي طوله خانة واحدة بيتكتب بـ Readex.
+    $solo = mb_strlen((string) $value) === 1 ? ' solo' : '';
+    return '<div class="big-wrap"><b class="big-num lit' . $solo . ($xl ? ' xl' : '') . '" data-count="' . e((string) $value) . '">'
+         . e((string) $value) . ($unit ? '<span class="u">' . e($unit) . '</span>' : '') . '</b>'
+         . ($label ? '<span class="lede">' . e($label) . '</span>' : '') . '</div>';
+}
+
+/**
+ * شريط المراحل المتوهّج. $steps أسماء المراحل، $at رقم المرحلة الحالية (من 1).
+ */
+function seg_steps(array $steps, int $at): string {
+    $out = '<div class="seg-wrap"><div class="seg-steps">';
+    foreach ($steps as $i => $_) $out .= '<i class="' . ($i < $at ? 'on' : '') . '"></i>';
+    $out .= '</div><div class="seg-labels">';
+    foreach ($steps as $i => $s) {
+        $out .= ($i === $at - 1 ? '<b>' . e($s) . '</b>' : '<span>' . e($s) . '</span>');
+    }
+    return $out . '</div></div>';
+}
+
+/** حلقة تقدم بالرقم في نص الدايرة. $pct من 0 لـ 100. الكلاس pring مش ring (شوف theme.css). */
+function ring(int $pct, string $value, string $label = '', bool $small = false): string {
+    $pct = max(0, min(100, $pct));
+    return '<div class="pring' . ($small ? ' sm' : '') . '" style="--v:' . $pct . '">'
+         . '<b>' . e($value) . '</b>' . ($label ? '<span>' . e($label) . '</span>' : '') . '</div>';
+}
+
+/**
  * الصفحة كلها.
- * $opts: nav (مفتاح التبويب), bar (شريط علوي), back, wide, title_bar
+ * $opts: nav (مفتاح التبويب), bar (شريط علوي), back, wide, bar_title, bg (صورة الخلفية)
  */
 function layout(string $title, string $body, array $opts = []): void {
     $t    = $title ? $title . ' · في السكة' : 'في السكة — سواقين ومحلات القيصرية';
+    $desc = $opts['desc'] ?? 'دليل مجاني لسواقين ومحلات القيصرية والمناطق المجاورة. شوف مين متاح دلوقتي، اطلب، وتابع طلبك من حسابك.';
     $nav  = $opts['nav'] ?? null;
     $bar  = $opts['bar'] ?? true;
     $back = !empty($opts['back']);
@@ -231,29 +313,36 @@ function layout(string $title, string $body, array $opts = []): void {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title><?= e($t) ?></title>
-<meta name="description" content="دليل مجاني لسواقين ومحلات القيصرية والمناطق المجاورة. شوف مين متاح دلوقتي، اطلب، وتابع طلبك من حسابك.">
-<meta name="theme-color" content="#06795F" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#060D14" media="(prefers-color-scheme: dark)">
+<meta name="description" content="<?= e($desc) ?>">
+<meta name="theme-color" content="#FFF9F5">
 <meta name="format-detection" content="telephone=no">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="في السكة">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="<?= e($t) ?>">
+<meta property="og:description" content="<?= e($desc) ?>">
+<meta property="og:url" content="<?= e(abs_url(ltrim((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/'))) ?>">
+<meta property="og:image" content="<?= e(abs_url('assets/share.jpg')) ?>?v=<?= ASSET_V ?>">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="<?= url('assets/icons/favicon.svg') ?>" type="image/svg+xml">
-<link rel="icon" href="<?= url('icon.php?s=32') ?>" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="<?= url('icon.php?s=180') ?>">
+<link rel="icon" href="<?= url('assets/icons/icon-32.png') ?>" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="<?= url('assets/icons/icon-180.png') ?>">
 <link rel="manifest" href="<?= url('manifest.webmanifest') ?>">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="في السكة">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap">
+<link rel="preload" href="<?= url('assets/fonts/readex-pro-arabic-400.woff2') ?>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?= url('assets/fonts/hacen-samra.woff2') ?>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?= url('assets/fonts/yr-speed.woff2') ?>" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= url('assets/app.css') ?>?v=<?= ASSET_V ?>">
-<script>
-/* الثيم بيتحط قبل أي رسم عشان الشاشة متلمعش أبيض في الوضع الليلي */
-try{var m=localStorage.getItem('sekka-theme');if(m)document.documentElement.dataset.theme=m;}catch(e){}
-</script>
+<link rel="stylesheet" href="<?= url('assets/theme.css') ?>?v=<?= ASSET_V ?>">
 </head>
 <body class="<?= $nav !== null ? 'app' : '' ?><?= !empty($opts['wide']) ? ' wide' : '' ?>">
+<div class="app-bg" aria-hidden="true"><i data-bg class="on" style="background-image:url('<?= e(url('assets/bg/' . bg_for($opts))) ?>')"></i></div>
 <a class="skip" href="#main">تخطّي للمحتوى</a>
 <?= $bar ? topbar($opts['bar_title'] ?? '', $back) : '' ?>
 <?= $body ?>
@@ -269,10 +358,11 @@ try{var m=localStorage.getItem('sekka-theme');if(m)document.documentElement.data
 }
 
 /** عنوان صفحة داخلي. */
-function page_head(string $title, string $sub = '', string $ic = ''): string {
+function page_head(string $title, string $sub = '', string $ic = '', string $kicker = ''): string {
     return '<div class="phead">'
       . ($ic ? '<span class="phead-ic">' . icon($ic, 22) . '</span>' : '')
-      . '<div><h1>' . e($title) . '</h1>'
+      . '<div>' . ($kicker ? '<p class="kicker">' . e($kicker) . '</p>' : '')
+      . '<h1>' . e($title) . '</h1>'
       . ($sub ? '<p class="lede">' . e($sub) . '</p>' : '') . '</div></div>';
 }
 

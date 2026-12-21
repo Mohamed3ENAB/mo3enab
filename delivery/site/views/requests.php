@@ -29,7 +29,7 @@ $zones = all_zones();
 
 ob_start(); ?>
 <main class="wrap page" id="main">
-  <?= page_head('لوحة الطلبات', 'اكتب اللي محتاجه، والسواقين المتاحين يشوفوه ويردّوا عليك.', 'board') ?>
+  <?= page_head('لوحة الطلبات', 'اكتب اللي محتاجه، والسواقين المتاحين يشوفوه ويردّوا عليك.', 'board', 'بورد مفتوح للكل') ?>
 
   <?= $err ? '<p class="msg bad">' . icon('alert', 16) . ' ' . e($err) . '</p>' : '' ?>
 
@@ -92,4 +92,4 @@ ob_start(); ?>
   <?= site_footer() ?>
 </main>
 <?php
-layout('الطلبات', (string) ob_get_clean(), ['nav' => 'requests']);
+layout('الطلبات', (string) ob_get_clean(), ['nav' => 'requests', 'bg' => 'requests']);

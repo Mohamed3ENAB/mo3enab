@@ -86,7 +86,7 @@ ob_start(); ?>
       <button class="btn ghost sm" data-sfx="ok"><?= icon('refresh', 15) ?> حدّث الصورة</button>
     </form>
 
-    <ul class="doclist">
+    <ul class="doclist stagger">
       <?php foreach (DOC_KINDS as $kind => $label):
         $have = $docs[$kind] ?? null;
         if (!$have && !in_array($kind, ['national_id', 'license'], true)) continue; ?>
@@ -123,4 +123,4 @@ ob_start(); ?>
   </div>
 </main>
 <?php
-layout('تحت المراجعة', (string) ob_get_clean(), ['nav' => 'dashboard']);
+layout('تحت المراجعة', (string) ob_get_clean(), ['nav' => 'dashboard', 'bg' => 'account']);

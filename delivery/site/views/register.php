@@ -7,7 +7,7 @@ ob_start(); ?>
 <main class="wrap page" id="main">
   <?= page_head('اعمل حساب', 'اختار نوع الحساب اللي يناسبك — كل نوع ليه داش بورد مختلفة.', 'userplus') ?>
 
-  <div class="pick-grid">
+  <div class="pick-grid stagger">
 
     <a class="pick card tilt" href="<?= url('register/customer') ?>" data-sfx="tap">
       <span class="pick-ic c-cust"><?= icon('user', 26) ?></span>
@@ -50,4 +50,4 @@ ob_start(); ?>
   <p class="center muted pad">عندك حساب؟ <a href="<?= url('login') ?>">سجّل دخولك</a></p>
 </main>
 <?php
-layout('حساب جديد', (string) ob_get_clean(), ['nav' => 'login']);
+layout('حساب جديد', (string) ob_get_clean(), ['nav' => 'login', 'bg' => 'join']);

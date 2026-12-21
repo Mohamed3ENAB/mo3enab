@@ -9,51 +9,34 @@ $u     = current_user();
 ob_start(); ?>
 <main class="wrap" id="main">
 
-  <!-- الهيرو -->
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
-      <svg class="hero-road" viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="rd" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stop-color="currentColor" stop-opacity=".22"/>
-            <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path d="M120 220 L185 40 L215 40 L280 220 Z" fill="url(#rd)"/>
-        <g class="road-dashes" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".5">
-          <line x1="200" y1="206" x2="200" y2="176"/>
-          <line x1="200" y1="156" x2="200" y2="132"/>
-          <line x1="200" y1="116" x2="200" y2="98"/>
-          <line x1="200" y1="86"  x2="200" y2="72"/>
-        </g>
-      </svg>
-    </div>
-
-    <div class="hero-in">
-      <span class="pill-top"><?= icon('sparkle', 14) ?> القيصرية والمناطق المجاورة</span>
-      <h1 class="hero-h">محتاج سائق؟ <span class="grad">شوف مين متاح دلوقتي</span></h1>
-      <p class="hero-p">دليل مجاني لسواقين التوك توك والدليفري والمحلات. الرقم قدامك، تكلّمه على طول، من غير وسيط ومن غير عمولة.</p>
-
-      <div class="hero-stats">
-        <div><b data-count="<?= count($live) ?>">0</b><span>متاح دلوقتي</span></div>
-        <div><b data-count="<?= count($all) ?>">0</b><span>سائق</span></div>
-        <div><b data-count="<?= count($zones) ?>">0</b><span>منطقة</span></div>
-      </div>
-
-      <div class="hero-acts">
-        <?php if ($u && $u['role'] === 'customer'): ?>
-          <a class="btn call big" href="<?= url('dashboard/customer') ?>" data-sfx="tap"><?= icon('plus', 18) ?> اطلب دلوقتي</a>
-        <?php else: ?>
-          <a class="btn call big" href="<?= url('requests') ?>" data-sfx="tap"><?= icon('board', 18) ?> لوحة الطلبات</a>
-        <?php endif; ?>
-        <a class="btn ghost big" href="<?= url('places') ?>"><?= icon('store', 18) ?> المحلات</a>
-      </div>
-    </div>
-  </section>
+  <?php
+  // كارت الهيرو: صورة بملء الكارت + حبوب زجاج فوق + ثلاثي أرقام + زرار عريض
+  $cta = $u && $u['role'] === 'customer'
+      ? '<a class="btn call wide big glow" href="' . url('dashboard/customer') . '" data-sfx="tap">'
+        . icon('plus', 18, '', true) . ' اطلب دلوقتي</a>'
+      : '<a class="btn call wide big glow" href="' . url('requests') . '" data-sfx="tap">'
+        . icon('board', 18, '', true) . ' لوحة الطلبات</a>';
+  echo hero_card([
+      'bg'     => 'home',
+      'pos'    => 'center 30%',
+      'pills'  => [
+          glass_pill('القيصرية والمجاورة', 'pin'),
+          glass_pill(count($live) . ' متاح', 'bolt', true),
+      ],
+      'kicker' => 'دليل مجاني · من غير عمولة',
+      'title'  => 'محتاج سائق؟ شوف مين متاح دلوقتي',
+      'sub'    => 'سواقين التوك توك والدليفري والمحلات. الرقم قدامك وتكلّمه على طول.',
+      'trio'   => [
+          [count($live),  'متاح دلوقتي', true],
+          [count($all),   'سواقين',      false],
+          [count($zones), 'مناطق',       false],
+      ],
+      'cta'    => $cta,
+  ]);
+  ?>
 
   <!-- اختصارات -->
-  <nav class="quick">
+  <nav class="quick stagger">
     <?php foreach (SERVICES as $k => $label): ?>
       <a class="qt <?= bubble_class($k) ?>" href="#list" data-quick="<?= e($k) ?>" data-sfx="tap">
         <span class="qt-ic"><?= icon($k, 22) ?></span><?= e($label) ?>
@@ -121,7 +104,7 @@ ob_start(); ?>
       </label>
     </div>
 
-    <div class="cards" data-list>
+    <div class="cards stagger" data-list>
       <?php foreach ($all as $p) echo provider_card($p); ?>
     </div>
 
@@ -134,4 +117,4 @@ ob_start(); ?>
   <?= site_footer() ?>
 </main>
 <?php
-layout('', (string) ob_get_clean(), ['nav' => 'home', 'bar_title' => '']);
+layout('', (string) ob_get_clean(), ['nav' => 'home', 'bar_title' => '', 'bg' => 'home']);

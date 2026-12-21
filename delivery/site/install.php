@@ -10,6 +10,7 @@ declare(strict_types=1);
 require __DIR__ . '/lib/db.php';
 require __DIR__ . '/lib/helpers.php';
 require __DIR__ . '/lib/auth.php';
+require_once __DIR__ . '/lib/ui.php';   // ASSET_V بس
 
 $flagFile = __DIR__ . '/.installed';
 $steps = [];
@@ -111,7 +112,15 @@ function seed(array &$steps): void {
 
 /* ── ٤. الشغل الفعلي ──────────────────────────────────────── */
 $err = null;
-if (!$fatal && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+/* 🔴 لو فيه حساب إدارة خلاص، الملف ده ممنوع يعمل أي حاجة.
+   قبل كده كان بيقبل الفورم حتى بعد التنصيب، فأي حد يفتحه يقدر يعمل
+   حساب إدارة جديد لنفسه لو الملف اترفع تاني على السيرفر (زي لما
+   الموقع كله يترفع في ملف مضغوط واحد). */
+if ($hasAdmin && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    http_response_code(403);
+    $err = 'التطبيق متنصّب خلاص وفيه حساب إدارة. امسح ملف install.php من السيرفر.';
+}
+if (!$fatal && !$hasAdmin && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $name  = mb_substr(trim((string) ($_POST['name'] ?? '')), 0, 80);
     $phone = preg_replace('/\D/', '', (string) ($_POST['phone'] ?? ''));
     $pass  = (string) ($_POST['password'] ?? '');
@@ -143,7 +152,7 @@ if (!$fatal && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     }
 }
 
-$installedAlready = $hasAdmin && is_file($flagFile) && !$done;
+$installedAlready = $hasAdmin && !$done;
 ?>
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -152,10 +161,9 @@ $installedAlready = $hasAdmin && is_file($flagFile) && !$done;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>تنصيب · في السكة</title>
 <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="assets/app.css?v=3">
+<meta name="theme-color" content="#FFF9F5">
+<link rel="stylesheet" href="assets/app.css?v=<?= ASSET_V ?>">
+<link rel="stylesheet" href="assets/theme.css?v=<?= ASSET_V ?>">
 </head>
 <body>
 <main class="wrap auth" id="main">

@@ -135,4 +135,4 @@ ob_start(); ?>
   </div>
 </main>
 <?php
-layout('تسجيل سائق', (string) ob_get_clean(), ['nav' => 'login']);
+layout('تسجيل سائق', (string) ob_get_clean(), ['nav' => 'login', 'bg' => 'join']);

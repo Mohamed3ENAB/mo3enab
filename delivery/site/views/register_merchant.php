@@ -127,4 +127,4 @@ ob_start(); ?>
   </div>
 </main>
 <?php
-layout('تسجيل محل', (string) ob_get_clean(), ['nav' => 'login']);
+layout('تسجيل محل', (string) ob_get_clean(), ['nav' => 'login', 'bg' => 'join']);

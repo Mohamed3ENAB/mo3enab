@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 ob_start(); ?>
 <main class="wrap page" id="main">
-  <?= page_head('اشتغل معانا', 'التطبيق مجاني، ومفيش عمولة على أي مشوار أو طلب.', 'userplus') ?>
+  <?= page_head('اشتغل معانا', 'التطبيق مجاني، ومفيش عمولة على أي مشوار أو طلب.', 'userplus', 'اشتغل معانا') ?>
 
   <div class="note-box">
     <?= icon('shield', 18) ?>
@@ -11,7 +11,7 @@ ob_start(); ?>
     <span>دي خدمة مجتمعية لأهل المنطقة. إحنا بنعرض بياناتك بس، والاتفاق بينك وبين الزبون.</span></div>
   </div>
 
-  <div class="pick-grid">
+  <div class="pick-grid stagger">
     <a class="pick card tilt" href="<?= url('register/driver') ?>" data-sfx="tap">
       <span class="pick-ic c-drv"><?= icon('tuktuk', 26) ?></span>
       <h3>سجّل كسائق</h3>
@@ -55,4 +55,4 @@ ob_start(); ?>
   <?= site_footer() ?>
 </main>
 <?php
-layout('اشتغل معانا', (string) ob_get_clean(), ['nav' => 'home']);
+layout('اشتغل معانا', (string) ob_get_clean(), ['nav' => 'home', 'bg' => 'join']);

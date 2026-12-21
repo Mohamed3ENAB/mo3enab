@@ -10,7 +10,7 @@ declare(strict_types=1);
 $p = $token ? provider_by_token($token) : null;
 if (!$p) { http_response_code(404); layout('مش موجود',
     '<main class="wrap page" id="main">' . empty_state('اللينك دا مش شغال', 'كلّم الإدارة عشان تبعتلك لينك جديد.', 'search', 'الصفحة الرئيسية', url('')) . '</main>',
-    ['nav' => 'home']); return; }
+    ['nav' => 'home', 'bg' => 'drivers']); return; }
 
 $msg = null;
 if (is_post()) {
@@ -83,4 +83,4 @@ ob_start(); ?>
   <?= site_footer() ?>
 </main>
 <?php
-layout($p['display_name'], (string) ob_get_clean(), ['nav' => 'home']);
+layout($p['display_name'], (string) ob_get_clean(), ['nav' => 'home', 'bg' => 'drivers']);

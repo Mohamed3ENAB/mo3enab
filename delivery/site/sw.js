@@ -2,8 +2,14 @@
    الهدف: الصفحات تفتح بسرعة، ولو النت قطع تبان صفحة محترمة
    بدل شاشة الديناصور. مفيش كاش لأي صفحة فيها بيانات حساب. */
 
-const CACHE = 'sekka-v3';
-const SHELL = ['offline.html', 'assets/app.css', 'assets/app.js', 'assets/icons/favicon.svg'];
+const CACHE = 'sekka-v5';
+const SHELL = [
+  'offline.html', 'assets/app.css', 'assets/theme.css', 'assets/app.js',
+  'assets/icons/favicon.svg',
+  'assets/fonts/readex-pro-arabic-400.woff2', 'assets/fonts/readex-pro-latin-400.woff2',
+  'assets/fonts/readex-pro-arabic-600.woff2', 'assets/fonts/readex-pro-arabic-700.woff2',
+  'assets/fonts/hacen-samra.woff2', 'assets/fonts/yr-speed.woff2',
+];
 
 self.addEventListener('install', (ev) => {
   ev.waitUntil(
@@ -32,7 +38,7 @@ self.addEventListener('fetch', (ev) => {
   }
 
   // الملفات الثابتة: من الكاش الأول
-  if (/\.(css|js|svg|png|webp|woff2?)$/.test(url.pathname) || url.pathname.endsWith('/icon.php')) {
+  if (/\.(css|js|svg|png|webp|woff2?)$/.test(url.pathname)) {
     ev.respondWith(
       caches.match(req).then((hit) => hit || fetch(req).then((res) => {
         const copy = res.clone();

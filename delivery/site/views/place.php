@@ -4,7 +4,7 @@ declare(strict_types=1);
 $pl = $id ? one_place($id) : null;
 if (!$pl) { http_response_code(404); layout('مش موجود',
     '<main class="wrap page" id="main">' . empty_state('المحل دا مش موجود', 'يمكن اتقفل أو اتشال من الدليل.', 'search', 'كل المحلات', url('places')) . '</main>',
-    ['nav' => 'places']); return; }
+    ['nav' => 'places', 'bg' => 'shops']); return; }
 
 $msg = null; $err = null;
 
@@ -54,7 +54,7 @@ ob_start(); ?>
       <?= fav_button(null, $pl['id']) ?>
     </div>
 
-    <ul class="infolist">
+    <ul class="infolist stagger">
       <?php if ($pl['address_note']): ?><li><?= icon('pin', 15) ?> <?= e($pl['address_note']) ?></li><?php endif; ?>
       <?php if ($pl['hours_note']): ?><li><?= icon('clock', 15) ?> <?= e($pl['hours_note']) ?></li><?php endif; ?>
       <?php if ($pl['note']): ?><li><?= icon('info', 15) ?> <?= e($pl['note']) ?></li><?php endif; ?>
@@ -95,4 +95,4 @@ ob_start(); ?>
   <?= site_footer() ?>
 </main>
 <?php
-layout($pl['name_ar'], (string) ob_get_clean(), ['nav' => 'places', 'back' => true]);
+layout($pl['name_ar'], (string) ob_get_clean(), ['nav' => 'places', 'back' => true, 'bg' => 'shops']);

@@ -82,4 +82,4 @@ ob_start(); ?>
   </div>
 </main>
 <?php
-layout('إعدادات الحساب', (string) ob_get_clean(), ['nav' => dash_path($u['role'])]);
+layout('إعدادات الحساب', (string) ob_get_clean(), ['nav' => dash_path($u['role']), 'bg' => 'account']);

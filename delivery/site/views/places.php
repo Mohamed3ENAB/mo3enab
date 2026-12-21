@@ -7,7 +7,7 @@ $used  = array_unique(array_column($all, 'category'));
 
 ob_start(); ?>
 <main class="wrap page" id="main">
-  <?= page_head('المحلات والمطاعم', 'أرقام ومواعيد محلات المنطقة في مكان واحد.', 'store') ?>
+  <?= page_head('المحلات والمطاعم', 'أرقام ومواعيد محلات المنطقة في مكان واحد.', 'store', count($all) . ' محل · ' . count($zones) . ' مناطق') ?>
 
   <div class="filters" data-filters>
     <label class="searchbox">
@@ -30,7 +30,7 @@ ob_start(); ?>
     </div>
   </div>
 
-  <div class="cards" data-list>
+  <div class="cards stagger" data-list>
     <?php foreach ($all as $pl) echo place_card($pl); ?>
   </div>
 
@@ -42,4 +42,4 @@ ob_start(); ?>
   <?= site_footer() ?>
 </main>
 <?php
-layout('المحلات', (string) ob_get_clean(), ['nav' => 'places']);
+layout('المحلات', (string) ob_get_clean(), ['nav' => 'places', 'bg' => 'shops']);

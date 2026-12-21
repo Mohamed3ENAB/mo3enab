@@ -583,7 +583,9 @@ body.wide .tb-in { max-width: 1080px; }
 .form.tight { gap: .6rem; }
 .fld { display: grid; gap: .3rem; }
 .lbl { font-size: .84rem; font-weight: 600; color: var(--ink2); }
-.lbl .req, .req { color: var(--bad); font-style: normal; }
+/* 🔴 لازم تفضل i.req مش .req لوحدها: كارت الطلب كلاسه "card req"،
+   و .req العامة كانت بتمسكه وتخلّي نص الطلب والرقم أحمر. */
+.lbl .req, i.req { color: var(--bad); font-style: normal; }
 .hint { font-size: .78rem; color: var(--ink3); }
 .two { display: grid; gap: .8rem; }
 @media (min-width: 520px) { .two { grid-template-columns: 1fr 1fr; } }

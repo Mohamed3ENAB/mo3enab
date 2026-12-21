@@ -1,27 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="في السكة">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- في السكة — سكوتر توصيل. نفس هوية أيقونة التطبيق: جسم غامق،
+       تفاصيل ذهبية، شنطة توصيل ذهبية، توهج ذهبي تحت المجسم. -->
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1AE2A0"/>
-      <stop offset="1" stop-color="#045C54"/>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE08A"/>
+      <stop offset=".45" stop-color="#FFC24B"/>
+      <stop offset="1" stop-color="#D9920E"/>
     </linearGradient>
-    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity=".9"/>
+    <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2A2E34"/>
+      <stop offset="1" stop-color="#101216"/>
     </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".86" r=".48">
+      <stop offset="0" stop-color="#FFC24B" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#FFC24B" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
-  <rect width="64" height="64" rx="15" fill="url(#bg)"/>
-  <path d="M0 0h64L0 44Z" fill="#fff" opacity=".10"/>
+  <rect width="64" height="64" rx="14" fill="#050607"/>
+  <ellipse cx="32" cy="52" rx="25" ry="8" fill="url(#glow)"/>
 
-  <!-- السكة بمنظور -->
-  <path d="M26.4 22h11.2l8.4 34H18Z" fill="url(#road)"/>
-  <!-- الشرط المتقطّع -->
-  <g fill="#FFC64C">
-    <path d="M31.1 27h1.8l.5 5h-2.8Z"/>
-    <path d="M30.2 35h3.6l.6 6.4h-4.8Z"/>
-    <path d="M29.1 44.6h5.8l.8 7.4h-7.4Z"/>
-  </g>
-  <!-- دبوس المكان -->
-  <path d="M32 6a9 9 0 0 1 9 9c0 6-9 13.4-9 13.4S23 21 23 15a9 9 0 0 1 9-9Z" fill="#fff"/>
-  <circle cx="32" cy="15" r="3.6" fill="#067860"/>
+  <!-- شنطة التوصيل -->
+  <rect x="10" y="15" width="18" height="15" rx="2.5" fill="url(#gold)"/>
+  <rect x="10" y="20.6" width="18" height="2" fill="#0B0D06" opacity=".45"/>
+  <rect x="9" y="13.6" width="20" height="2.8" rx="1.4" fill="#FFE08A"/>
+
+  <!-- جسم السكوتر -->
+  <path d="M19 38 C20 31 25 29 31 29 L40 29 C44 29 46 31 47 34"
+        fill="none" stroke="url(#dark)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M22 35 C23 31.5 26.5 31 31 31 L39.5 31"
+        fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- كرسي -->
+  <path d="M17 30 h12 a3 3 0 0 1 0 5 H18 z" fill="url(#dark)"/>
+
+  <!-- العجل -->
+  <circle cx="18" cy="43" r="8" fill="#0D0F12"/>
+  <circle cx="18" cy="43" r="8" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <circle cx="18" cy="43" r="2.6" fill="url(#gold)"/>
+  <circle cx="48" cy="43" r="8" fill="#0D0F12"/>
+  <circle cx="48" cy="43" r="8" fill="none" stroke="url(#gold)" stroke-width="2"/>
+  <circle cx="48" cy="43" r="2.6" fill="url(#gold)"/>
+
+  <!-- الجيدون والكشاف -->
+  <path d="M46 32 L51 23" stroke="url(#dark)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M47 22 h8" stroke="#C8CFD6" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="53" cy="29" r="3.2" fill="#FFF0C9"/>
 </svg>

@@ -64,4 +64,4 @@ ob_start(); ?>
   </div>
 </main>
 <?php
-layout('حساب عميل', (string) ob_get_clean(), ['nav' => 'login']);
+layout('حساب عميل', (string) ob_get_clean(), ['nav' => 'login', 'bg' => 'join']);

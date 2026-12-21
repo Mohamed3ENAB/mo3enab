@@ -81,7 +81,14 @@ ob_start(); ?>
     </form>
   </section>
 
-  <div class="stats">
+  <div class="card center">
+    <?= big_num($sum['avg'] ?: '—', $sum['n'] ? 'متوسط تقييم الناس لمحلك' : 'لسه محدش قيّم محلك', '', true) ?>
+    <div class="rings-row">
+      <?= ring((int) round(((float) ($sum['avg'] ?: 0)) / 5 * 100), $sum['n'] ? (string) $sum['avg'] : '—', 'من 5', true) ?>
+    </div>
+  </div>
+
+  <div class="stats stagger">
     <?= stat_card('التقييم', $sum['avg'] ?: '—', 'star', 'a') ?>
     <?= stat_card('عدد التقييمات', $sum['n'], 'chat', 'b') ?>
     <?= stat_card('الحالة', $open ? 'فاتح' : 'قافل', 'clock', 'c') ?>
@@ -130,4 +137,4 @@ ob_start(); ?>
 
 </main>
 <?php
-layout('داش بورد المحل', (string) ob_get_clean(), ['nav' => 'dashboard/merchant']);
+layout('داش بورد المحل', (string) ob_get_clean(), ['nav' => 'dashboard/merchant', 'bg' => 'shops']);

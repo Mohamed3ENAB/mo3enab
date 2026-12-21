@@ -102,11 +102,17 @@ function valid_phone(string $p, int $min = 9, int $max = 11): bool {
 }
 
 /** لون ثابت لكل اسم — نفس الشخص بياخد نفس اللون دايمًا. */
+/**
+ * خلفية الأفاتار لما ميكونش فيه صورة.
+ * الثيم لونه المميز واحد، فالتدرجات كلها من عيلة الذهبي —
+ * بتتفرق في الدرجة بس عشان كل اسم يبان مختلف.
+ */
 function avatar_bg(string $name): string {
+    // درجات من نفس عيلة التدرج البرتقالي ← الوردي عشان الأفاتار يمشي مع الثيم
     $pal = [
-        'linear-gradient(140deg,#22E8A5,#00875F)', 'linear-gradient(140deg,#7EB6FF,#2452D6)',
-        'linear-gradient(140deg,#FFD166,#F08C00)', 'linear-gradient(140deg,#C9A2FF,#6D2FD4)',
-        'linear-gradient(140deg,#5FE3EC,#0E7C8D)', 'linear-gradient(140deg,#FFA0A0,#D63030)',
+        'linear-gradient(140deg,#FFA24A,#FF4F7B)', 'linear-gradient(140deg,#FFB067,#FF6A4D)',
+        'linear-gradient(140deg,#FF8A5C,#E8407A)', 'linear-gradient(140deg,#FFC078,#FF7A59)',
+        'linear-gradient(140deg,#FF7E6B,#D9437F)', 'linear-gradient(140deg,#FFAE5E,#F25C6E)',
     ];
     return $pal[abs(crc32($name)) % count($pal)];
 }
@@ -119,6 +125,16 @@ function url(string $path = ''): string {
     $base = rtrim(dirname($_SERVER['SCRIPT_NAME'] ?? '/'), '/');
     if ($base === '.' || $base === '/') $base = '';
     return $base . '/' . ltrim($path, '/');
+}
+
+/** نفس url() بس بالدومين كامل — لازم للمشاركة (og:image) وللينكات اللي بتتبعت برّه. */
+function abs_url(string $path = ''): string {
+    $https  = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+           || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+           || ((int) ($_SERVER['SERVER_PORT'] ?? 80) === 443);
+    $host = (string) ($_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'] ?? '');
+    if ($host === '') return url($path);
+    return ($https ? 'https://' : 'http://') . $host . url($path);
 }
 
 function redirect(string $path): never { header('Location: ' . url($path)); exit; }

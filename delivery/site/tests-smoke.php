@@ -101,6 +101,12 @@ if (!$installed) {
 } else {
     echo "  (متنصّب قبل كده — بنكمّل)\n";
 }
+// 🔴 بعد التنصيب، الملف ممنوع يعمل حساب إدارة تاني لو اترفع على السيرفر تاني
+$r = http("$BASE/install.php", [
+    'name' => 'متسلّل', 'phone' => '01999999999',
+    'password' => 'hackhack12', 'password2' => 'hackhack12',
+]);
+ok('🔴 install.php بيرفض حساب إدارة تاني بعد التنصيب', $r['code'] === 403 && !str_contains($r['body'], 'التطبيق جاهز'));
 
 // ── ٢. الصفحات العامة ────────────────────────────────────────
 group('٢. الصفحات العامة');
@@ -121,19 +127,45 @@ ok('صفحة مش موجودة بتدي 404', $r['code'] === 404 && str_contains
 
 // ── ٣. الأيقونات ─────────────────────────────────────────────
 group('٣. الأيقونات والمانيفست');
-foreach ([64, 192, 512] as $s) {
-    $r = http("$BASE/icon.php?s=$s");
+foreach ([32, 180, 192, 512] as $s) {
+    $r = http("$BASE/assets/icons/icon-$s.png");
     $info = @getimagesizefromstring($r['body']);
-    ok("icon.php?s=$s بيطلع PNG {$s}×{$s}",
+    ok("أيقونة {$s}×{$s} موجودة وسليمة",
         $info && $info[0] === $s && $info[1] === $s && $info[2] === IMAGETYPE_PNG);
 }
-$r = http("$BASE/icon.php?s=512&m=1");
-ok('النسخة الـ maskable شغّالة', (bool) @getimagesizefromstring($r['body']));
+$r = http("$BASE/assets/icons/icon-maskable-512.png");
+$info = @getimagesizefromstring($r['body']);
+ok('النسخة الـ maskable موجودة', $info && $info[0] === 512);
 $r = http("$BASE/manifest.webmanifest");
 $mf = json_decode($r['body'], true);
 ok('المانيفست JSON صح', is_array($mf) && ($mf['short_name'] ?? '') === 'في السكة');
 $r = http("$BASE/assets/icons/favicon.svg");
 ok('الـ favicon موجود', str_contains($r['body'], '<svg'));
+ok('المانيفست لونه فاتح زي الثيم', ($mf['theme_color'] ?? '') === '#FFF9F5' && ($mf['background_color'] ?? '') === '#FFF9F5');
+
+group('٣ب. الثيم والخطوط');
+$r = http("$BASE/assets/theme.css");
+ok('theme.css بيتحمّل', $r['code'] === 200 && str_contains($r['body'], '--brand'));
+ok('الثيم فاتح وفيه التدرج البرتقالي ← الوردي', str_contains($r['body'], 'color-scheme: light') && str_contains($r['body'], '#FF4F7B'));
+ok('الحلقة اسمها pring مش ring (عشان ما تتصادمش مع صفحة الانتظار)', str_contains($r['body'], '.pring') && !preg_match('/^\.ring\s*\{/m', $r['body']));
+foreach (['readex-pro-arabic-400', 'hacen-samra', 'yr-speed'] as $f) {
+    $r = http("$BASE/assets/fonts/$f.woff2");
+    ok("خط $f موجود", $r['code'] === 200 && str_starts_with($r['body'], 'wOF2'));
+}
+foreach (['home', 'drivers', 'shops', 'requests', 'prices', 'join', 'account', 'admin'] as $b) {
+    $r = http("$BASE/assets/bg/$b.jpg");
+    $info = @getimagesizefromstring($r['body']);
+    ok("خلفية $b موجودة وعرضها 900", $info && $info[0] === 900 && $info[2] === IMAGETYPE_JPEG);
+}
+$r = http("$BASE/");
+ok('الصفحة فيها طبقة الخلفية', str_contains($r['body'], 'class="app-bg"'));
+ok('مفيش اعتماد على Google Fonts', !str_contains($r['body'], 'fonts.googleapis.com'));
+ok('مفيش زرار تبديل الثيم', !str_contains($r['body'], 'data-theme-toggle'));
+ok('لون شريط المتصفح فاتح', str_contains($r['body'], '<meta name="theme-color" content="#FFF9F5">'));
+ok('صورة المشاركة متعرّفة (og:image)', (bool) preg_match('#<meta property="og:image" content="https?://[^"]+/assets/share\.jpg#', $r['body']));
+$r = http("$BASE/assets/share.jpg");
+$info = @getimagesizefromstring($r['body']);
+ok('صورة المشاركة 1200×630', $info && $info[0] === 1200 && $info[1] === 630);
 
 // ── ٤. الدخول ────────────────────────────────────────────────
 group('٤. دخول الإدارة');

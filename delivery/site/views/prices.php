@@ -6,7 +6,13 @@ $guide = price_guide();
 
 ob_start(); ?>
 <main class="wrap page" id="main">
-  <?= page_head('الأسعار', 'أرقام تقريبية بيتفق عليها الناس في المنطقة — مش أسعار ملزمة.', 'money') ?>
+  <?= page_head('الأسعار', 'أرقام تقريبية بيتفق عليها الناس في المنطقة — مش أسعار ملزمة.', 'money', 'دليل استرشادي') ?>
+
+  <?php if ($rates): $cheap = min(array_column($rates, 'starts_from')); ?>
+    <div class="card center">
+      <?= big_num(money($cheap), 'أقل تعريفة بتبدأ منها المشاوير', ' جنيه', true) ?>
+    </div>
+  <?php endif; ?>
 
   <div class="note-box">
     <?= icon('info', 18) ?>
@@ -17,7 +23,7 @@ ob_start(); ?>
   <?php if ($rates): ?>
   <section class="sec">
     <h2 class="sec-h"><?= icon('bolt', 18) ?> يبدأ من</h2>
-    <div class="ratecards">
+    <div class="ratecards stagger">
       <?php foreach ($rates as $r): ?>
         <div class="ratecard tilt <?= bubble_class($r['kind']) ?>">
           <span class="rc-ic"><?= icon($r['kind'], 24) ?></span>
@@ -68,4 +74,4 @@ ob_start(); ?>
   <?= site_footer() ?>
 </main>
 <?php
-layout('الأسعار', (string) ob_get_clean(), ['nav' => 'prices']);
+layout('الأسعار', (string) ob_get_clean(), ['nav' => 'prices', 'bg' => 'prices']);

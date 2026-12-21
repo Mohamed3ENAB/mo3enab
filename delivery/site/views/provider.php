@@ -4,7 +4,7 @@ declare(strict_types=1);
 $p = $id ? one_provider($id) : null;
 if (!$p) { http_response_code(404); layout('مش موجود',
     '<main class="wrap page" id="main">' . empty_state('السائق دا مش موجود', 'يمكن اتوقف أو اتشال من الدليل.', 'search', 'رجوع للدليل', url('')) . '</main>',
-    ['nav' => 'home']); return; }
+    ['nav' => 'home', 'bg' => 'drivers']); return; }
 
 $msg = null; $err = null;
 
@@ -38,7 +38,7 @@ $servs = services_of($p);
 ob_start(); ?>
 <main class="wrap page" id="main">
 
-  <section class="profile card glass <?= $live ? 'is-live' : '' ?>">
+  <section class="profile stagger card glass <?= $live ? 'is-live' : '' ?>">
     <div class="pf-top">
       <?= avatar($p['display_name'], $p['photo_id'], (bool) $p['is_verified'], 84) ?>
       <div class="pf-id">
@@ -103,4 +103,4 @@ ob_start(); ?>
   <?= site_footer() ?>
 </main>
 <?php
-layout($p['display_name'], (string) ob_get_clean(), ['nav' => 'home', 'back' => true]);
+layout($p['display_name'], (string) ob_get_clean(), ['nav' => 'home', 'back' => true, 'bg' => 'drivers']);

@@ -66,7 +66,11 @@ ob_start(); ?>
 
   <?= flash($msg, $err) ?>
 
-  <div class="stats">
+  <div class="card center">
+    <?= big_num($openN, $openN ? 'طلب مفتوح بيستنى سائق' : 'مفيش طلبات مفتوحة دلوقتي', '', true) ?>
+  </div>
+
+  <div class="stats stagger">
     <?= stat_card('طلبات مفتوحة', $openN, 'board', 'a') ?>
     <?= stat_card('طلبات خلصت', $doneN, 'check', 'b') ?>
     <?= stat_card('المفضلة', count($favs), 'heart', 'c') ?>
@@ -103,7 +107,7 @@ ob_start(); ?>
     <?php if (!$reqs): ?>
       <?= empty_state('لسه مفتحتش أي طلب', 'اكتب طلبك فوق وهيوصل للسواقين المتاحين.', 'board') ?>
     <?php else: ?>
-      <ul class="myreqs">
+      <ul class="myreqs stagger">
         <?php foreach ($reqs as $r): ?>
           <li class="mr <?= e($r['status']) ?>">
             <div class="mr-top">
@@ -112,6 +116,11 @@ ob_start(); ?>
               <span class="muted time"><?= e(since_ar($r['created_at'])) ?></span>
             </div>
             <p><?= nl2br(e($r['body'])) ?></p>
+            <?php
+            // مراحل الطلب — المكتملة بلون البراند
+            $at = match ($r['status']) { 'open' => 1, 'taken' => 2, 'done' => 3, default => 0 };
+            if ($at) echo seg_steps(['اتنشر', 'سائق استلمه', 'خلص'], $at);
+            ?>
 
             <?php if ($r['status'] === 'taken' && $r['driver_name']): ?>
               <div class="mr-driver">
@@ -192,4 +201,4 @@ ob_start(); ?>
 
 </main>
 <?php
-layout('حسابي', (string) ob_get_clean(), ['nav' => 'dashboard/customer']);
+layout('حسابي', (string) ob_get_clean(), ['nav' => 'dashboard/customer', 'bg' => 'account']);

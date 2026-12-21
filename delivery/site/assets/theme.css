@@ -1,0 +1,432 @@
+@charset "utf-8";
+/* ============================================================
+   في السكة — ثيم النهار: أبيض دافي + زجاج لامع + تدرج برتقالي ← وردي
+   فوق صور القرية. بيتحمّل بعد app.css وبيعيد تعريف التوكنز.
+   عايز تغيّر لون التطبيق كله؟ غيّر بلوك «اللون المميز» تحت وخلاص.
+   ============================================================ */
+
+/* ── الخطوط ────────────────────────────────────────────────── */
+@font-face { font-family: 'Readex'; src: url(fonts/readex-pro-arabic-400.woff2) format('woff2');
+  font-weight: 300 450; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+@font-face { font-family: 'Readex'; src: url(fonts/readex-pro-latin-400.woff2) format('woff2');
+  font-weight: 300 450; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+@font-face { font-family: 'Readex'; src: url(fonts/readex-pro-arabic-600.woff2) format('woff2');
+  font-weight: 500 650; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+@font-face { font-family: 'Readex'; src: url(fonts/readex-pro-latin-600.woff2) format('woff2');
+  font-weight: 500 650; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+@font-face { font-family: 'Readex'; src: url(fonts/readex-pro-arabic-700.woff2) format('woff2');
+  font-weight: 700 900; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+@font-face { font-family: 'Readex'; src: url(fonts/readex-pro-latin-700.woff2) format('woff2');
+  font-weight: 700 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+/* هاشن سمرا للعناوين، و YR Speed للشعار والأرقام العملاقة */
+@font-face { font-family: 'Samra'; src: url(fonts/hacen-samra.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Speed'; src: url(fonts/yr-speed.woff2) format('woff2'); font-display: swap; }
+
+/* ── التوكنز ───────────────────────────────────────────────── */
+/* 🔴 التلات محددات مع بعض عشان نغلب قاعدة الوضع الغامق اللي في app.css:
+   من غيرها، الموبايل اللي على الوضع الليلي هياخد ألوان app.css الغامقة. */
+:root, :root[data-theme], :root:not([data-theme="light"]) {
+  color-scheme: light;
+
+  /* 🟠 اللون المميز — غيّر من هنا بس */
+  --brand:      #FF6A4D;               /* نص التدرج: برتقالي مرجاني */
+  --brand-d:    #F0446E;               /* آخر التدرج: وردي */
+  --brand-l:    #FFB38A;               /* خوخي فاتح للمساحات الناعمة */
+  --brand-ink:  #D2383F;               /* 🔴 للنص الصغير: البرتقالي الأصلي على الأبيض تباينه ضعيف */
+  --on-brand:   #FFFFFF;               /* نص الزرار المصمت */
+  --brand-grad: linear-gradient(135deg, #FFA24A 0%, #FF6A4D 48%, #FF4F7B 100%);
+  --brand-soft: rgba(255, 106, 77, .12);
+  --brand-rgb:  255, 106, 77;
+  --pink-rgb:   255, 79, 123;
+
+  /* الأسطح */
+  --bg:      #FFF9F5;
+  --bg-soft: #FFF1EA;
+  --card:    rgba(255, 255, 255, .74);
+  --glass:   rgba(255, 255, 255, .74);
+  --bar:     rgba(255, 255, 255, .80);
+  --sheet:   rgba(255, 255, 255, .97);
+  --line:    rgba(40, 24, 40, .08);
+  --line2:   rgba(40, 24, 40, .14);
+  --fill:    rgba(40, 24, 40, .045);
+  --rim:     rgba(255, 255, 255, .85);  /* الحافة البيضا اللامعة فوق الزجاج */
+
+  /* النص */
+  --ink:  #1E1A2B;
+  --ink2: rgba(30, 26, 43, .64);
+  --ink3: rgba(30, 26, 43, .40);
+
+  /* الحالات (درجات تتقري على الأبيض) */
+  --accent:   #FF6A4D;
+  --accent-d: #F0446E;
+  --good: #16A34A;
+  --warn: #D97706;
+  --bad:  #E11D48;
+  --info: #2563EB;
+  --wa:   #25D366;
+
+  /* الظلال: دافية وناعمة بدل الأسود */
+  --sh-1: 0 1px 2px rgba(80, 40, 50, .06), 0 4px 14px rgba(80, 40, 50, .06);
+  --sh-2: 0 12px 32px rgba(80, 40, 50, .10);
+  --sh-3: 0 22px 54px rgba(80, 40, 50, .16);
+  --sh-brand: 0 10px 26px rgba(var(--pink-rgb), .30);
+  --gloss: inset 0 1px 0 rgba(255, 255, 255, .95);
+
+  /* الزجاج */
+  --blur: blur(18px) saturate(160%);
+  --blur-bar: blur(22px) saturate(180%);
+
+  --r: 22px;
+
+  /* الخطوط */
+  --font:         'Readex', -apple-system, 'SF Arabic', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Samra', 'Readex', -apple-system, sans-serif;
+  --font-brand:   'Speed', 'Samra', 'Readex', sans-serif;
+}
+
+/* 🔴 الخلفية لازم تبقى على html مش body، وإلا خلفية الـ body هتغطي الصورة. */
+html { background: #FFF9F5; }
+body { background: transparent; font-family: var(--font); color: var(--ink); }
+
+h1, h2, h3, .phead h1, .card > h2, .sec-h { font-family: var(--font-display); font-weight: 400; letter-spacing: -.2px; color: var(--ink); }
+/* 🔴 YR Speed خط رياضي مايل: مقروء في الأرقام العملاقة بس (60px وفوق).
+   أقل من كده الـ 0 و 1 و 5 بيتقروا غلط، والشرطة في «0/3» بتدوب. */
+.big-num { font-family: var(--font-brand); font-weight: 400; }
+.stat-trio b, .pring b, .hero-stats b { font-family: var(--font); font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.brand-tx { font-family: var(--font-display); font-weight: 400; font-size: 1.12rem; color: var(--ink); }
+.num, .st-v { font-family: var(--font); font-variant-numeric: tabular-nums; }
+
+/* نص بالتدرج (للأرقام الكبيرة والكلمات المميزة) */
+.grad-tx, .big-num, .pring b, .stat.hero-stat .st-v {
+  background: var(--brand-grad); -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+
+/* ── طبقة الخلفية: صورة القرية + غسلة فاتحة + ألوان متدرجة ─── */
+.app-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: #FFF9F5; }
+.app-bg i {
+  position: absolute; inset: 0; background-size: cover; background-position: center top;
+  opacity: 0; transform: scale(1.04); transition: opacity .6s ease;
+}
+.app-bg i.on { opacity: 1; transform: none; transition: opacity .6s ease, transform 1.2s ease; }
+/* 🔴 فوق الصورة واضحة ومشرقة، وبتسيح لأبيض دافي قبل نص الشاشة عشان
+   الكروت والنص يتقروا. اللمعات البرتقالي والوردي بتكسر البياض تحت. */
+.app-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(70% 38% at 100% 4%,  rgba(255, 162, 74, .22), transparent 70%),
+    radial-gradient(70% 38% at 0% 12%,   rgba(var(--pink-rgb), .16), transparent 70%),
+    radial-gradient(60% 34% at 0% 88%,   rgba(255, 162, 74, .14), transparent 70%),
+    radial-gradient(60% 34% at 100% 70%, rgba(var(--pink-rgb), .11), transparent 70%),
+    linear-gradient(180deg, rgba(255,249,245,0) 0%, rgba(255,249,245,.22) 16%,
+                            rgba(255,249,245,.76) 36%, #FFF9F5 56%);
+}
+
+/* ── الزجاج اللامع ─────────────────────────────────────────── */
+.card, .profile, .chatcard, .ratecard, .applist .app, .adminrow, .table-wrap,
+.livecard, .qt, .searchbox, .wait-card, .auth-card, .pick, .joincta, .note-box,
+.stat, .mr, .favlist li, .doclist li, .notifs li > *, .empty, .steps-list,
+.af-stage, .doc-drop, .toast {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .88) 0%, var(--glass) 60%);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border: 1px solid var(--rim);
+  box-shadow: var(--gloss), 0 0 0 1px var(--line), var(--sh-2);
+  color: var(--ink);
+}
+.card { border-radius: var(--r); }
+.card.soft, .card.glass { background: rgba(255, 255, 255, .55); box-shadow: var(--gloss), 0 0 0 1px var(--line); }
+
+.topbar, .nav {
+  background: var(--bar);
+  -webkit-backdrop-filter: var(--blur-bar); backdrop-filter: var(--blur-bar);
+  border-color: var(--line);
+  box-shadow: 0 1px 0 var(--rim) inset, 0 6px 22px rgba(80, 40, 50, .07);
+}
+.sheet, .askbox[open], details.rep[open] {
+  background: var(--sheet);
+  -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
+  border: 1px solid var(--line);
+}
+
+.chip, .fchip, .tab, .anav, .badge, .pchip span, .step-badge {
+  background: rgba(255, 255, 255, .78); border-color: var(--line2); color: var(--ink);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: var(--gloss);
+}
+.fchip.on, .tab.on, .anav.on, .pchip input:checked + span {
+  background: var(--brand-soft); border-color: rgba(var(--brand-rgb), .55); color: var(--brand-ink);
+}
+input, select, textarea, .row-form input, .row-form select, .chatbar input {
+  background: rgba(255, 255, 255, .9); color: var(--ink); border-color: var(--line2);
+}
+input:focus, select:focus, textarea:focus {
+  border-color: rgba(var(--brand-rgb), .7); box-shadow: 0 0 0 4px rgba(var(--brand-rgb), .14); outline: none;
+}
+input::placeholder, textarea::placeholder { color: var(--ink3); }
+
+/* ── الأزرار ───────────────────────────────────────────────── */
+.btn { background: rgba(255, 255, 255, .85); color: var(--ink); border-color: var(--line2); box-shadow: var(--gloss), var(--sh-1); }
+/* الزرار الأساسي: تدرج + لمعة فوق (glossy) + نص أبيض */
+.btn.call, .btn.big:not(.ghost):not(.danger) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .28) 0%, rgba(255, 255, 255, 0) 52%), var(--brand-grad);
+  color: var(--on-brand); font-weight: 700; border: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), var(--sh-brand);
+  text-shadow: 0 1px 2px rgba(150, 30, 40, .25);
+}
+.btn.call svg, .btn.big:not(.ghost):not(.danger) svg { color: var(--on-brand); }
+.btn.ghost { background: rgba(255, 255, 255, .6); color: var(--ink); }
+.btn.danger { color: var(--bad); background: rgba(225, 29, 72, .08); border-color: rgba(225, 29, 72, .25); }
+.btn.wa { background: linear-gradient(135deg, #34E07A, #1FB956); color: #fff; border: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 8px 20px rgba(31, 185, 86, .28); }
+.btn:active { transform: scale(.97); }
+
+/* نبض توهج على الزرار الأهم */
+@keyframes goldGlow {
+  0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 0 rgba(var(--pink-rgb), .40), var(--sh-brand); }
+  60%      { box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 0 0 11px rgba(var(--pink-rgb), 0), var(--sh-brand); }
+}
+.btn.glow { animation: goldGlow 2.4s ease-out infinite; }
+
+.iconbtn { background: rgba(255, 255, 255, .82); color: var(--ink); box-shadow: var(--gloss), var(--sh-1);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.tb-btn { background: rgba(255, 255, 255, .7); color: var(--ink); box-shadow: var(--gloss), 0 0 0 1px var(--line); }
+a, .linkbtn, .back-btn { color: var(--brand-ink); }
+/* 🔴 app.css بيلوّن اللينكات بـ --brand-l في الوضع الليلي بمحدد أقوى؛ ده بيغلبه */
+:root a, :root:not([data-theme="light"]) a, :root[data-theme="dark"] a { color: var(--brand-ink); }
+:root a.btn, :root:not([data-theme="light"]) a.btn, :root[data-theme="dark"] a.btn { color: var(--ink); }
+:root a.btn.call, :root:not([data-theme="light"]) a.btn.call, :root[data-theme="dark"] a.btn.call,
+:root a.btn.big:not(.ghost):not(.danger), :root:not([data-theme="light"]) a.btn.big:not(.ghost):not(.danger) { color: var(--on-brand); }
+:root a.btn.wa, :root:not([data-theme="light"]) a.btn.wa { color: #fff; }
+:root a.btn.danger, :root:not([data-theme="light"]) a.btn.danger { color: var(--bad); }
+:root .nav a, :root:not([data-theme="light"]) .nav a { color: var(--ink3); }
+:root .nav a[aria-current="page"], :root:not([data-theme="light"]) .nav a[aria-current="page"] { color: var(--brand-ink); }
+:root .brand, :root:not([data-theme="light"]) .brand,
+:root a.card, :root:not([data-theme="light"]) a.card,
+:root a.qt, :root:not([data-theme="light"]) a.qt,
+:root a.pick, :root:not([data-theme="light"]) a.pick,
+:root a.livecard, :root:not([data-theme="light"]) a.livecard { color: var(--ink); }
+.brand-mark { background: var(--brand-grad); color: var(--on-brand); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 16px rgba(var(--pink-rgb), .28); }
+
+/* ── العناوين والأرقام العملاقة ────────────────────────────── */
+.phead h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.5px; text-shadow: 0 1px 14px rgba(255, 255, 255, .9); }
+.phead .kicker, .sec-h .kicker { color: var(--brand-ink); font-weight: 650; font-size: 13px; letter-spacing: .3px; }
+.big-num {
+  font-size: 76px; line-height: .95; letter-spacing: -1px; display: block; padding-bottom: .04em;
+}
+.big-num.xl { font-size: 92px; }
+/* 🔴 مع النص المتدرج text-shadow بيتكتب فوق التدرج ويطفّيه، فالتوهج بـ drop-shadow */
+.big-num.lit { filter: drop-shadow(0 10px 22px rgba(var(--pink-rgb), .26)); }
+.big-num .u { font-size: .3em; letter-spacing: 0; color: var(--ink2); -webkit-text-fill-color: var(--ink2); }
+
+.st-v { color: var(--ink); font-weight: 700; }
+.stat.hero-stat .st-v { font-size: 46px; filter: drop-shadow(0 6px 14px rgba(var(--pink-rgb), .22)); }
+
+/* ── كارت الهيرو بصورة ─────────────────────────────────────── */
+/* الصورة واضحة ومشرقة، وتحت بس ستارة غامقة ناعمة عشان النص الأبيض يتقري */
+.hero-card {
+  position: relative; border-radius: 26px; overflow: hidden;
+  min-height: 300px; padding-top: 56px;          /* مساحة للحبوب اللي فوق */
+  display: flex; flex-direction: column; justify-content: flex-end;
+  background-size: cover; background-position: center 28%;
+  border: 1px solid var(--rim);
+  box-shadow: 0 0 0 1px var(--line), 0 22px 44px rgba(80, 40, 50, .20);
+}
+.hero-card::before {
+  content: ''; position: absolute; inset: 0;
+  /* 🔴 الستارة بتبدأ بدري (من 12%) لأن بلوك النص طويل (عنوان + سطر + تلات أرقام + زرار)
+     والسطر البرتقالي الصغير فوقه كان بيضيع على الصورة المشرقة. لون محايد مش بنفسجي
+     عشان الصورة ما تاخدش مسحة وردي. */
+  background: linear-gradient(180deg, rgba(14,12,16,0) 0%, rgba(14,12,16,.10) 12%,
+                                      rgba(14,12,16,.50) 34%, rgba(14,12,16,.80) 62%, rgba(14,12,16,.90) 100%);
+}
+.hero-card > * { position: relative; }
+.hc-top { position: absolute; top: 12px; inset-inline: 12px; display: flex;
+  justify-content: space-between; align-items: center; gap: 8px; z-index: 2; }
+.hc-body { padding: 16px; color: #fff; }
+.hc-kicker { color: #FFB98F; font-weight: 700; font-size: 13px; letter-spacing: .3px; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+.hc-title { font-family: var(--font-display); font-size: 30px; font-weight: 400; line-height: 1.15;
+  margin: 4px 0 2px; color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
+.hc-sub { color: rgba(255, 255, 255, .86); font-size: 14px; margin: 0; }
+.hc-body .btn { margin-top: 12px; }
+
+.glass-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 99px;
+  background: rgba(255, 255, 255, .84); color: var(--ink); font-size: 12.5px; font-weight: 650;
+  border: 1px solid var(--rim); box-shadow: var(--gloss), 0 4px 14px rgba(0, 0, 0, .10);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.glass-pill.brand { background: var(--brand-grad); color: #fff; border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 16px rgba(var(--pink-rgb), .35); }
+.glass-pill svg { width: 14px; height: 14px; }
+
+/* ثلاثي الأرقام (جوّه كارت الهيرو فوق الستارة الغامقة) */
+.stat-trio {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: rgba(255, 255, 255, .20); border-radius: 16px; overflow: hidden; margin: 12px 0 0;
+  border: 1px solid rgba(255, 255, 255, .22);
+}
+.stat-trio > div { background: rgba(255, 255, 255, .12); padding: 10px 6px; text-align: center;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.stat-trio b { display: block; font-size: 25px; color: #fff; line-height: 1.05; }
+.stat-trio > div.lit b { color: #FFC59E; }
+.stat-trio span { font-size: 11.5px; color: rgba(255, 255, 255, .8); }
+
+/* ── شريط المراحل المتوهج ──────────────────────────────────── */
+.seg-steps { display: flex; gap: 4px; margin: 10px 0 6px; }
+.seg-steps i { flex: 1; height: 5px; border-radius: 5px; background: rgba(40, 24, 40, .09); }
+.seg-steps i.on { background: var(--brand-grad); box-shadow: 0 2px 8px rgba(var(--pink-rgb), .35); }
+.seg-labels { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink3); }
+.seg-labels b { color: var(--brand-ink); font-weight: 650; }
+
+/* ── حلقة التقدم ───────────────────────────────────────────── */
+/* 🔴 اسمها pring مش ring: app.css فيها .wait-ic .ring (دواير النبض في صفحة
+   الانتظار) ولو اتسمّت ring هتاخد الـ conic-gradient وتغطّي الأيقونة. */
+.pring {
+  --v: 0; --hole: 11px;
+  width: 120px; height: 120px; border-radius: 50%; margin: 0 auto; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; line-height: 1;
+  background: conic-gradient(#FFA24A 0%, #FF4F7B calc(var(--v) * 1%), rgba(40, 24, 40, .08) 0);
+  filter: drop-shadow(0 8px 16px rgba(var(--pink-rgb), .16));
+}
+/* 🔴 المحتوى كله في flex عمودي متمركز فعليًا عشان الرقم والكلمة يقعدوا في
+   نص الدايرة مش فوق وتحت على الإطار، والفتحة ::before تحت النص (z-index). */
+.pring::before {
+  content: ''; position: absolute; inset: var(--hole); border-radius: 50%;
+  background: #fff; box-shadow: inset 0 2px 6px rgba(80, 40, 50, .08); z-index: 0;
+}
+.pring > * { position: relative; z-index: 1; }
+.pring b { display: block; font-size: 32px; line-height: 1; padding-bottom: .04em; }
+.pring span {
+  display: block; margin-top: 5px; font-size: 11px; line-height: 1.2;
+  color: var(--ink2); max-width: calc(100% - 46px);
+}
+.pring.sm { width: 92px; height: 92px; --hole: 9px; }
+.pring.sm b { font-size: 25px; }
+.pring.sm span { font-size: 10px; margin-top: 3px; max-width: calc(100% - 34px); }
+
+/* ── Segmented ─────────────────────────────────────────────── */
+.seg { display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: rgba(40, 24, 40, .06); }
+.seg button, .seg a { flex: 1; border: 0; border-radius: 99px; padding: 8px 10px; font: inherit;
+  font-size: .86rem; font-weight: 600; color: var(--ink2); background: none; text-align: center; }
+.seg button.on, .seg a.on { background: var(--brand-grad); color: #fff; box-shadow: 0 4px 12px rgba(var(--pink-rgb), .3); }
+
+/* ── شيبس الحالة ───────────────────────────────────────────── */
+.badge.good { background: rgba(22, 163, 74, .12);  color: #15803D; border-color: transparent; }
+.badge.warn { background: rgba(217, 119, 6, .14);  color: #B45309; border-color: transparent; }
+.badge.bad  { background: rgba(225, 29, 72, .11);  color: #BE123C; border-color: transparent; }
+.badge.info { background: rgba(37, 99, 235, .11);  color: #1D4ED8; border-color: transparent; }
+.badge.muted{ background: rgba(40, 24, 40, .06);   color: var(--ink2); border-color: transparent; }
+
+.state.on  { color: var(--good); }
+.state.off { color: var(--ink3); }
+.card.prov.is-live::before { background: var(--brand-grad); }
+
+/* ── التاب بار ─────────────────────────────────────────────── */
+.nav a { color: var(--ink3); }
+.nav a[aria-current="page"] { color: var(--brand-ink); }
+.nav a[aria-current="page"] .nav-ic { color: var(--brand); filter: drop-shadow(0 3px 8px rgba(var(--pink-rgb), .45)); }
+
+/* ── صفوف القوائم بصورة مصغّرة ─────────────────────────────── */
+.listrow { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; }
+.listrow + .listrow { border-top: 1px solid var(--line); }
+.listrow .lr-thumb { width: 56px; height: 56px; border-radius: 12px; overflow: hidden;
+  background: var(--brand-soft); display: grid; place-items: center; color: var(--brand); }
+.listrow .lr-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.listrow b { display: block; font-size: .96rem; }
+.listrow .lr-sub { color: var(--ink2); font-size: .82rem; }
+.listrow .lr-price { font-weight: 700; font-size: 1.15rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.listrow .lr-add { width: 34px; height: 34px; border-radius: 50%; border: 0; display: grid; place-items: center;
+  background: var(--brand-grad); color: #fff; box-shadow: var(--sh-brand); }
+
+/* ── لون واحد بس ───────────────────────────────────────────── */
+/* app.css كان مدّي كل خدمة لون مختلف. هنا اللون المميز واحد (التدرج)،
+   والفرق بين الخدمات بالأيقونة. */
+.b-delivery, .b-tuktuk, .b-mahalla, .b-goods, .b-bicycle,
+.qt.b-delivery, .qt.b-tuktuk, .qt.b-mahalla, .qt.b-goods, .qt.b-bicycle,
+.pchip.b-tuktuk input:checked + span, .pchip.b-delivery input:checked + span,
+.pchip.b-mahalla input:checked + span, .pchip.b-goods input:checked + span,
+.pchip.b-bicycle input:checked + span {
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+}
+.qt { color: var(--ink); }
+.qt .qt-ic { background: linear-gradient(135deg, rgba(255,162,74,.18), rgba(var(--pink-rgb),.16)); color: var(--brand-ink); }
+.stat .st-ic, .stat.b .st-ic, .stat.c .st-ic, .stat.d .st-ic { color: var(--brand); }
+.pick-ic, .pick-ic.c-cust, .pick-ic.c-drv, .pick-ic.c-shop,
+.step-badge.c-cust, .step-badge.c-drv, .step-badge.c-shop {
+  background: linear-gradient(135deg, rgba(255,162,74,.18), rgba(var(--pink-rgb),.16)); color: var(--brand-ink);
+}
+
+/* ── لمسات ─────────────────────────────────────────────────── */
+.hero, .dash-hero, .admin-hero, .auth-art { background: transparent; }
+.vbadge { background: var(--brand-grad); color: #fff; box-shadow: 0 0 0 2px #fff; }
+.avatar { box-shadow: 0 0 0 2px #fff, 0 4px 12px rgba(80, 40, 50, .12); }
+.stars-row svg { color: #FFB020; }
+.stars-row svg.off { color: rgba(40, 24, 40, .14); }
+.msg.ok  { background: rgba(22, 163, 74, .09);  color: #15803D; border-color: rgba(22, 163, 74, .22); }
+.msg.bad { background: rgba(225, 29, 72, .08);  color: #BE123C; border-color: rgba(225, 29, 72, .22); }
+.note-box { background: linear-gradient(135deg, rgba(255,162,74,.10), rgba(var(--pink-rgb),.08)); border-color: rgba(var(--brand-rgb), .22); }
+.note-box svg { color: var(--brand); }
+.qt-ic, .rc-ic, .st-ic, .dl-ic, .nf-ic, .phead-ic { color: var(--brand); }
+.empty-ic { color: var(--brand); background: linear-gradient(135deg, rgba(255,162,74,.16), rgba(var(--pink-rgb),.14)); }
+.switch-row input:checked + .sw { background: var(--brand-grad); }
+.tbl th { color: var(--brand-ink); }
+.chat li.me p { background: var(--brand-grad); color: #fff; }
+.chat li.them p { background: rgba(255, 255, 255, .9); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.steps li.on i { background: var(--brand-grad); color: #fff; }
+.af-ring { box-shadow: 0 0 0 2px var(--brand), 0 0 24px rgba(var(--pink-rgb), .25); }
+.doc-drop.has { border-color: var(--brand); background: rgba(var(--brand-rgb), .07); }
+
+/* ── الحركة ────────────────────────────────────────────────── */
+@keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.stagger > * { animation: riseIn .5s var(--ease) both; }
+.stagger > *:nth-child(1) { animation-delay: .04s }
+.stagger > *:nth-child(2) { animation-delay: .08s }
+.stagger > *:nth-child(3) { animation-delay: .12s }
+.stagger > *:nth-child(4) { animation-delay: .16s }
+.stagger > *:nth-child(5) { animation-delay: .20s }
+.stagger > *:nth-child(6) { animation-delay: .24s }
+.stagger > *:nth-child(7) { animation-delay: .28s }
+.stagger > *:nth-child(8) { animation-delay: .32s }
+.stagger > *:nth-child(n+9) { animation-delay: .36s }
+
+/* 🔴 شبكة أمان: بعد 1.1 ثانية الجافاسكريبت بيحط anim-done.
+   من غير السطر ده، لو الأنيميشن ماشتغلش (تبويب في الخلفية، وضع توفير
+   الطاقة، جافاسكريبت واقف) الشاشة بتفضل فاضية. */
+.anim-done .stagger > *, .anim-done .hero-card, .anim-done .big-num {
+  animation: none !important; opacity: 1 !important; transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger > *, .btn.glow, .app-bg i { animation: none !important; transition: none !important; }
+  .stagger > * { opacity: 1 !important; transform: none !important; }
+}
+
+/* صف الحلقات في الداش بورد */
+.rings-row { display: flex; gap: 22px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+.big-wrap { text-align: center; }
+.big-wrap .lede { display: block; margin-top: 4px; color: var(--ink2); }
+
+/* الأفاتار بالحروف: نص أبيض على التدرج */
+.avatar:not(.photo) { color: #fff; font-weight: 700; text-shadow: 0 1px 2px rgba(120, 30, 40, .25); }
+/* الرقم في صندوق الاتصال */
+.telbox .num { color: var(--brand-ink); }
+.tb-call { background: var(--brand-grad); color: #fff; }
+.tb-copy { color: var(--ink2); }
+
+/* 🔴 .stat::after كانت دايرة مصمتة بتبان كبقعة في ركن الكارت.
+   بقت لمعة شعاعية متدرجة بتخفت على الحواف. */
+.stat::after,
+.stat.a::after, .stat.b::after, .stat.c::after, .stat.d::after {
+  background: radial-gradient(circle at 50% 50%,
+    rgba(255, 162, 74, .55) 0%, rgba(var(--pink-rgb), .25) 45%, rgba(var(--pink-rgb), 0) 72%);
+  opacity: .35; width: 100px; height: 100px; inset-inline-end: -32px; top: -32px;
+}
+
+/* رقم واحد لوحده بـ Readex عشان يتقري من غير لبس (شوف big_num في lib/ui.php) */
+.big-num.solo { font-family: var(--font); font-weight: 700; letter-spacing: -.02em; }

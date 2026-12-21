@@ -57,4 +57,4 @@ ob_start(); ?>
 
 </main>
 <?php
-layout('تسجيل الدخول', (string) ob_get_clean(), ['nav' => 'login']);
+layout('تسجيل الدخول', (string) ob_get_clean(), ['nav' => 'login', 'bg' => 'account']);

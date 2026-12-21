@@ -89,34 +89,9 @@
     });
   }
 
-  /* ── الثيم ──────────────────────────────────────────────── */
-  function currentTheme() {
-    var t = document.documentElement.dataset.theme;
-    if (t) return t;
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-  function syncThemeBtn() {
-    var dark = currentTheme() === 'dark';
-    $$('[data-theme-toggle]').forEach(function (b) {
-      var d = $('[data-theme-dark]', b), l = $('[data-theme-light]', b);
-      if (d) d.hidden = dark;
-      if (l) l.hidden = !dark;
-    });
-  }
-
   document.addEventListener('click', function (ev) {
     var soundBtn = ev.target.closest && ev.target.closest('[data-sound-toggle]');
     if (soundBtn) { Sound.set(!Sound.isOn()); syncSoundBtn(); return; }
-
-    var themeBtn = ev.target.closest && ev.target.closest('[data-theme-toggle]');
-    if (themeBtn) {
-      var next = currentTheme() === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      store.set('sekka-theme', next);
-      syncThemeBtn();
-      Sound.play('tap');
-      return;
-    }
 
     var back = ev.target.closest && ev.target.closest('[data-back]');
     if (back) { history.length > 1 ? history.back() : (location.href = './'); return; }
@@ -543,7 +518,17 @@
 
   /* ── عند التحميل ────────────────────────────────────────── */
   syncSoundBtn();
-  syncThemeBtn();
+
+  /* 🔴 شبكة أمان الأنيميشن.
+     الكروت بتدخل بـ opacity:0 وبتطلع بالأنيميشن. لو الأنيميشن ماشتغلش
+     — تبويب في الخلفية، وضع توفير الطاقة، متصفح قديم — الشاشة بتفضل
+     سودة فاضية والمستخدم يفتكر إن الموقع باظ. بعد 1.1 ثانية بنحط
+     الكلاس ده وهو بيلغي الأنيميشن ويخلي كل حاجة ظاهرة مهما حصل. */
+  setTimeout(function () { document.body.classList.add('anim-done'); }, 1100);
+  // التبويب رجع من الخلفية قبل ما الوقت يعدّي؟ اظهر على طول.
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) document.body.classList.add('anim-done');
+  });
 
   if (window.__flash && window.__flash.text) {
     toast(window.__flash.text, window.__flash.type === 'bad' ? 'bad' : 'ok');
