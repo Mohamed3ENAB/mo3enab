@@ -24,7 +24,7 @@ ob_start(); ?>
           glass_pill(count($live) . ' متاح', 'bolt', true),
       ],
       'kicker' => 'دليل مجاني · من غير عمولة',
-      'title'  => 'محتاج سائق؟ شوف مين متاح دلوقتي',
+      'title'  => 'محتاج سواق؟ شوف مين متاح دلوقتي',
       'sub'    => 'سواقين التوك توك والدليفري والمحلات. الرقم قدامك وتكلّمه على طول.',
       'trio'   => [
           [count($live),  'متاح دلوقتي', true],
@@ -48,7 +48,7 @@ ob_start(); ?>
   <section class="joincta card glass">
     <div>
       <h3><?= icon('userplus', 18) ?> اعمل حساب في دقيقة</h3>
-      <p class="muted small">تطلب وتتابع طلبك، وتحفظ سواقينك المفضلين. وإنت سائق أو صاحب محل؟ سجّل وابدأ.</p>
+      <p class="muted small">تطلب وتتابع طلبك، وتحفظ سواقينك المفضلين. وانت سواق أو صاحب محل؟ سجّل وابدأ.</p>
     </div>
     <div class="row-btns">
       <a class="btn call sm" href="<?= url('register') ?>">حساب جديد</a>
@@ -81,7 +81,7 @@ ob_start(); ?>
     <div class="filters" data-filters>
       <label class="searchbox">
         <?= icon('search', 18) ?>
-        <input type="search" placeholder="دوّر باسم السائق" data-search>
+        <input type="search" placeholder="دوّر باسم السواق" data-search>
       </label>
 
       <div class="chiprow" role="group" aria-label="الخدمة">
@@ -109,7 +109,7 @@ ob_start(); ?>
     </div>
 
     <?php if (!$all): ?>
-      <?= empty_state('لسه مفيش سواقين', 'الدليل لسه بيتملّى. لو انت سائق، سجّل وابدأ.', 'tuktuk', 'سجّل كسائق', url('register/driver')) ?>
+      <?= empty_state('لسه مفيش سواقين', 'الدليل لسه بيتملّى. لو انت سواق، سجّل وابدأ.', 'tuktuk', 'سجّل كسواق', url('register/driver')) ?>
     <?php endif; ?>
     <p class="noresult" data-noresult hidden><?= icon('search', 22) ?> مفيش نتايج بالفلاتر دي.</p>
   </section>

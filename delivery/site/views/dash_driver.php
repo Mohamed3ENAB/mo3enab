@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 $u = require_role('driver');
 $p = provider_of_user($u['id']);
-if (!$p) { set_flash('bad', 'ملف السائق بتاعك مش موجود. كلّم الإدارة.'); redirect('dashboard/pending'); }
+if (!$p) { set_flash('bad', 'ملف السواق بتاعك مش موجود. كلّم الإدارة.'); redirect('dashboard/pending'); }
 
 $msg = null; $err = null;
 
@@ -38,11 +38,11 @@ if (is_post()) {
         case 'take':
             $rid = post('rid', 32);
             $r = one_request($rid);
-            if (!$r || $r['status'] !== 'open') { $err = 'الطلب دا اتاخد أو اتقفل.'; break; }
+            if (!$r || $r['status'] !== 'open') { $err = 'الطلب ده اتاخد أو اتقفل.'; break; }
             q("UPDATE requests SET status = 'taken', taken_by = ?, taken_at = NOW()
                 WHERE id = ? AND status = 'open'", [$p['id'], $rid]);
             if ($r['user_id']) {
-                notify($r['user_id'], 'سائق استلم طلبك 🚗',
+                notify($r['user_id'], 'سواق استلم طلبك 🚗',
                        $p['display_name'] . ' — ' . $p['phone'], url('dashboard/customer'), 'tuktuk');
             }
             $msg = 'استلمت الطلب. كلّم صاحبه واتفقوا.';
@@ -77,7 +77,7 @@ ob_start(); ?>
     <div class="dh-user">
       <?= avatar($p['display_name'], $p['photo_id'], (bool) $p['is_verified'], 62) ?>
       <div>
-        <span class="muted small">سائق</span>
+        <span class="muted small">سواق</span>
         <h1><?= e($p['display_name']) ?></h1>
         <span class="badge <?= $p['is_verified'] ? 'good' : 'warn' ?>">
           <?= icon($p['is_verified'] ? 'shield' : 'clock', 12) ?>
@@ -116,7 +116,7 @@ ob_start(); ?>
   </section>
 
   <div class="card center">
-    <?= big_num($st['open'], $st['open'] ? 'طلب مفتوح مستنّي سائق' : 'مفيش طلبات مفتوحة دلوقتي', '', true) ?>
+    <?= big_num($st['open'], $st['open'] ? 'طلب مفتوح مستني سواق' : 'مفيش طلبات مفتوحة دلوقتي', '', true) ?>
     <?php
     // حلقتين: متوسط التقييم واكتمال المستندات
     $docsHave = count(array_filter(['national_id','license','vehicle_license'], fn($k) => isset($docs[$k])));
@@ -137,6 +137,7 @@ ob_start(); ?>
 
   <section class="card accent-a">
     <h2><?= icon('board', 18) ?> طلبات مفتوحة دلوقتي</h2>
+    <p class="muted small"><?= icon('shield', 13) ?> اتفق على السعر قبل ما تتحرك. انت مسؤول عن التوصيل مش عن البضاعة، ومن حقك تشوف شايل إيه وترفض أي حاجة تشك فيها. <a href="<?= url('terms') ?>">الشروط</a></p>
     <?php if (!$feed): ?>
       <?= empty_state('مفيش طلبات دلوقتي', 'أول ما حد يطلب هتلاقيه هنا. سيب التوفر مفتوح.', 'board') ?>
     <?php else: ?>
@@ -238,4 +239,4 @@ ob_start(); ?>
 
 </main>
 <?php
-layout('داش بورد السائق', (string) ob_get_clean(), ['nav' => 'dashboard/driver', 'bg' => 'drivers']);
+layout('داش بورد السواق', (string) ob_get_clean(), ['nav' => 'dashboard/driver', 'bg' => 'drivers']);

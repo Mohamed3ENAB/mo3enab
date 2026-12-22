@@ -16,7 +16,7 @@ if (is_post()) {
 
     $files = ['avatar' => null, 'docs' => []];
     if (!$errors) {
-        // الصورة والبطاقة والرخصة — التلاتة مطلوبين للسائق
+        // الصورة والبطاقة والرخصة — التلاتة مطلوبين للسواق
         $files = read_signup_files(['national_id', 'license']);
         $errors = array_merge($errors, $files['errors']);
     }
@@ -25,7 +25,7 @@ if (is_post()) {
         $d = $b['data'];
         $userId = create_account('driver', $d, $files['avatar'], 'pending');
 
-        // ملف السائق بيتعمل من دلوقتي بس مقفول لحد ما الإدارة توافق
+        // ملف السواق بيتعمل من دلوقتي بس مقفول لحد ما الإدارة توافق
         $provId = new_id();
         q('INSERT INTO providers
              (id, user_id, display_name, phone, whatsapp, zone_id, services, vehicle_note, note,
@@ -45,7 +45,7 @@ if (is_post()) {
         notify($userId, 'طلبك وصلنا ✅',
                'الإدارة هتراجع بياناتك وصورك. أول ما نوافق هتقدر تفتح التوفر وتستلم طلبات.',
                url('dashboard/pending'), 'clock');
-        notify_admins('سائق جديد طالب يشتغل', $d['name'] . ' — ' . $d['phone'], url('admin/approvals'), 'tuktuk');
+        notify_admins('سواق جديد طالب يشتغل', $d['name'] . ' — ' . $d['phone'], url('admin/approvals'), 'tuktuk');
 
         login_as($userId);
         set_flash('ok', 'استلمنا طلبك. الإدارة هتراجعه قريب.');
@@ -61,8 +61,8 @@ ob_start(); ?>
   <div class="auth-art" aria-hidden="true"><span class="orb o1"></span><span class="orb o3"></span></div>
 
   <div class="auth-card card glass pop">
-    <span class="step-badge c-drv"><?= icon('tuktuk', 18) ?> تسجيل سائق</span>
-    <h1>سجّل كسائق</h1>
+    <span class="step-badge c-drv"><?= icon('tuktuk', 18) ?> تسجيل سواق</span>
+    <h1>سجّل كسواق</h1>
     <p class="lede">املا البيانات وارفع صورك. الإدارة بتراجع الطلب قبل ما اسمك يظهر في الدليل.</p>
 
     <?= errors_block($errors) ?>
@@ -80,7 +80,7 @@ ob_start(); ?>
       <fieldset data-step="1">
         <?= avatar_field('photo', null, 'صورة الحساب', true) ?>
         <?= field('الاسم', '<input type="text" name="name" maxlength="80" required placeholder="اسمك زي ما هو في البطاقة" value="' . $old('name') . '">', '', true) ?>
-        <?= field('رقم الموبايل', '<input type="tel" name="phone" inputmode="numeric" required placeholder="01xxxxxxxxx" value="' . $old('phone') . '">', 'دا رقم الدخول، والناس هتشوفه عشان تكلّمك.', true) ?>
+        <?= field('رقم الموبايل', '<input type="tel" name="phone" inputmode="numeric" required placeholder="01xxxxxxxxx" value="' . $old('phone') . '">', 'ده رقم الدخول، والناس هتشوفه عشان تكلّمك.', true) ?>
         <?= field('رقم واتساب', '<input type="tel" name="whatsapp" inputmode="numeric" placeholder="لو مختلف عن رقمك" value="' . $old('whatsapp') . '">') ?>
         <?= field('المنطقة', zones_select('zone_id', (int) ($_POST['zone_id'] ?? 0)), 'المنطقة اللي بتشتغل فيها أكتر.', true) ?>
         <div class="two">
@@ -128,6 +128,7 @@ ob_start(); ?>
           <button type="button" class="btn ghost" data-wz-prev>السابق</button>
           <button class="btn call big" data-sfx="ok"><?= icon('send', 18) ?> ابعت الطلب</button>
         </div>
+        <p class="muted small terms-ok"><?= icon('info', 13) ?> بتسجيلك انت موافق على <a href="<?= url('terms') ?>" target="_blank">إزاي بيشتغل والشروط</a>.</p>
       </fieldset>
     </form>
 
@@ -135,4 +136,4 @@ ob_start(); ?>
   </div>
 </main>
 <?php
-layout('تسجيل سائق', (string) ob_get_clean(), ['nav' => 'login', 'bg' => 'join']);
+layout('تسجيل سواق', (string) ob_get_clean(), ['nav' => 'login', 'bg' => 'join']);

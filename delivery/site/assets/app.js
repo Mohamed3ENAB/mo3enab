@@ -665,9 +665,14 @@
     }
 
     /* الجرس + الرنّة */
-    var lastId = null;
-    try { lastId = sessionStorage.getItem('sekka-last-notif'); } catch (e) {}
-    function remember(id) { lastId = id; try { sessionStorage.setItem('sekka-last-notif', id); } catch (e) {} }
+    var seen = null;   // الإشعارات اللي اتشافت في الجلسة دي (null = لسه أول مرة)
+    try { seen = JSON.parse(sessionStorage.getItem('sekka-seen-notif') || 'null'); } catch (e) {}
+    function isSeen(id) { return !!seen && seen.indexOf(id) !== -1; }
+    function remember(id) {
+      seen = (seen || []).filter(function (x) { return x !== id; });
+      seen.unshift(id); seen = seen.slice(0, 40);
+      try { sessionStorage.setItem('sekka-seen-notif', JSON.stringify(seen)); } catch (e) {}
+    }
     function setBell(n) {
       var bell = $('.tb-btn.bell');
       if (!bell) return;
@@ -683,7 +688,6 @@
       toast('🔔 ' + title + (body ? ' — ' + body : ''), 'ok');
     }
 
-    var first = true;
     function poll() {
       if (document.hidden) return;
       fetch(api('notif/poll'), { credentials: 'same-origin', cache: 'no-store' })
@@ -691,12 +695,14 @@
         .then(function (d) {
           if (!d) return;
           setBell(d.n);
-          var id = d.last && d.last.id;
-          if (id && id !== lastId) {
-            if ((!first || lastId !== null) && String(d.last.is_read) === '0') announce(d.last.title, d.last.body);
-            remember(id);
+          var items = d.items || (d.last ? [d.last] : []);
+          var baseline = seen === null;   // أول فتحة: منرنّش على حاجة قديمة
+          var fresh = items.filter(function (x) { return x && x.id && !isSeen(x.id) && String(x.is_read) === '0'; });
+          items.slice().reverse().forEach(function (x) { if (x && x.id) remember(x.id); });
+          if (baseline && !items.length) { seen = []; try { sessionStorage.setItem('sekka-seen-notif', '[]'); } catch (e) {} }
+          if (!baseline && fresh.length) {
+            announce(fresh[0].title, fresh[0].body + (fresh.length > 1 ? ' (و' + (fresh.length - 1) + ' كمان)' : ''));
           }
-          first = false;
         }).catch(function () {});
     }
     poll();
@@ -708,7 +714,7 @@
       navigator.serviceWorker.addEventListener('message', function (ev) {
         var d = ev.data || {};
         if (d.type === 'sekka-push') {
-          if (d.id && d.id === lastId) return;
+          if (d.id && isSeen(d.id)) return;
           if (d.id) remember(d.id);
           announce(d.title, d.body);
           setTimeout(poll, 400);

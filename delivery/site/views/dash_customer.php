@@ -32,7 +32,7 @@ if (is_post()) {
         case 'done':
             $rid = post('rid', 32);
             q("UPDATE requests SET status = 'done' WHERE id = ? AND user_id = ?", [$rid, $u['id']]);
-            $msg = 'تمام. لو تحب قيّم السائق من صفحته.';
+            $msg = 'تمام. لو تحب قيّم السواق من صفحته.';
             break;
 
         case 'read_notifs':
@@ -70,7 +70,7 @@ ob_start(); ?>
   <?= push_card('customer') ?>
 
   <div class="card center">
-    <?= big_num($openN, $openN ? 'طلب مفتوح بيستنى سائق' : 'مفيش طلبات مفتوحة دلوقتي', '', true) ?>
+    <?= big_num($openN, $openN ? 'طلب مفتوح بيستنى سواق' : 'مفيش طلبات مفتوحة دلوقتي', '', true) ?>
   </div>
 
   <div class="stats stagger">
@@ -122,7 +122,7 @@ ob_start(); ?>
             <?php
             // مراحل الطلب — المكتملة بلون البراند
             $at = match ($r['status']) { 'open' => 1, 'taken' => 2, 'done' => 3, default => 0 };
-            if ($at) echo seg_steps(['اتنشر', 'سائق استلمه', 'خلص'], $at);
+            if ($at) echo seg_steps(['اتنشر', 'سواق استلمه', 'خلص'], $at);
             ?>
 
             <?php if ($r['status'] === 'taken' && $r['driver_name']): ?>
@@ -142,7 +142,7 @@ ob_start(); ?>
                   <input type="hidden" name="do" value="done"><input type="hidden" name="rid" value="<?= e($r['id']) ?>">
                   <button class="btn ghost sm" data-sfx="ok"><?= icon('check', 15) ?> خلص</button>
                 </form>
-                <form method="post" class="inline" data-confirm="تلغي الطلب دا؟"><?= csrf_field() ?>
+                <form method="post" class="inline" data-confirm="تلغي الطلب ده؟"><?= csrf_field() ?>
                   <input type="hidden" name="do" value="cancel"><input type="hidden" name="rid" value="<?= e($r['id']) ?>">
                   <button class="btn ghost sm danger"><?= icon('close', 15) ?> إلغاء</button>
                 </form>
@@ -157,7 +157,7 @@ ob_start(); ?>
   <section class="card">
     <h2><?= icon('heart', 18) ?> المفضلة</h2>
     <?php if (!$favs): ?>
-      <?= empty_state('مفيش حاجة في المفضلة', 'دوس على القلب جنب أي سائق أو محل عشان تلاقيه هنا بسرعة.', 'heart', 'تصفّح الدليل', url('')) ?>
+      <?= empty_state('مفيش حاجة في المفضلة', 'دوس على القلب جنب أي سواق أو محل عشان تلاقيه هنا بسرعة.', 'heart', 'تصفّح الدليل', url('')) ?>
     <?php else: ?>
       <ul class="favlist">
         <?php foreach ($favs as $f):

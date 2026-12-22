@@ -19,7 +19,7 @@ if (is_post()) {
     if (!$errors) {
         $uid = create_account('customer', $b['data'], $avatarId, 'active');
         q('UPDATE users SET hide_phone = ? WHERE id = ?', [isset($_POST['hide_phone']) ? 1 : 0, $uid]);
-        notify($uid, 'أهلًا بيك في السكة 🎉', 'حسابك اتفتح. تقدر تطلب سائق أو تشوف المحلات.', url('dashboard/customer'), 'sparkle');
+        notify($uid, 'أهلًا بيك في السكة 🎉', 'حسابك اتفتح. تقدر تطلب سواق أو تشوف المحلات.', url('dashboard/customer'), 'sparkle');
         login_as($uid);
         set_flash('ok', 'حسابك جاهز. أهلًا بيك!');
         redirect('dashboard/customer');
@@ -35,7 +35,7 @@ ob_start(); ?>
   <div class="auth-card card glass pop">
     <span class="step-badge c-cust"><?= icon('user', 18) ?> حساب عميل</span>
     <h1>اعمل حسابك</h1>
-    <p class="lede">بياناتك عندنا بتتستخدم للتواصل بس.</p>
+    <p class="lede">بياناتك بنستخدمها للتواصل بس.</p>
 
     <?= errors_block($errors) ?>
 
@@ -43,7 +43,7 @@ ob_start(); ?>
       <?= csrf_field() ?>
       <?= avatar_field('photo', null, 'صورة الحساب (اختيارية)') ?>
       <?= field('الاسم', '<input type="text" name="name" maxlength="80" required placeholder="اسمك بالكامل" value="' . $old('name') . '">', '', true) ?>
-      <?= field('رقم الموبايل', '<input type="tel" name="phone" inputmode="numeric" required placeholder="01xxxxxxxxx" value="' . $old('phone') . '">', 'الرقم دا هو اسم الدخول بتاعك.', true) ?>
+      <?= field('رقم الموبايل', '<input type="tel" name="phone" inputmode="numeric" required placeholder="01xxxxxxxxx" value="' . $old('phone') . '">', 'الرقم ده هو اسم الدخول بتاعك.', true) ?>
       <?= field('المنطقة', zones_select('zone_id', (int) ($_POST['zone_id'] ?? 0)), '', true) ?>
       <div class="two">
         <?= field('كلمة السر', password_field('password', '٨ حروف على الأقل'), '', true) ?>
@@ -57,10 +57,10 @@ ob_start(); ?>
       </label>
 
       <button class="btn call wide big" data-sfx="ok"><?= icon('userplus', 18) ?> افتح الحساب</button>
-      <p class="center muted small">بتسجيلك بتوافق إن «في السكة» وسيط مجاني ومش طرف في أي اتفاق.</p>
+      <p class="muted small terms-ok"><?= icon('info', 13) ?> بتسجيلك انت موافق على <a href="<?= url('terms') ?>" target="_blank">إزاي بيشتغل والشروط</a>.</p>
     </form>
 
-    <div class="auth-alt"><a class="linkbtn" href="<?= url('register') ?>">أنا سائق أو صاحب محل</a></div>
+    <div class="auth-alt"><a class="linkbtn" href="<?= url('register') ?>">أنا سواق أو صاحب محل</a></div>
   </div>
 </main>
 <?php

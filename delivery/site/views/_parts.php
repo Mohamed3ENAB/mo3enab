@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-/** كارت سائق في الدليل. */
+/** كارت سواق في الدليل. */
 function provider_card(array $p): string {
     $live  = is_live($p);
     $servs = services_of($p);
@@ -102,7 +102,7 @@ function request_card(array $r, bool $asDriver = false, ?array $provider = null,
 
 /** قائمة الريفيوز. */
 function reviews_block(array $list): string {
-    if (!$list) return '<p class="muted center pad">لسه مفيش ريفيوز. كن أول واحد يكتب.</p>';
+    if (!$list) return '<p class="muted center pad">لسه مفيش تقييمات. خليك أول واحد يكتب.</p>';
     $out = '<ul class="reviews">';
     foreach ($list as $r) {
         $out .= '<li><div class="rv-top">' . stars_row((int) $r['stars'])

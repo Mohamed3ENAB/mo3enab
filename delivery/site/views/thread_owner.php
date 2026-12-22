@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 $r = $token ? request_by_token($token) : null;
 if (!$r) { http_response_code(404); layout('مش موجود',
-    '<main class="wrap page" id="main">' . empty_state('اللينك دا مش شغال', 'يمكن الطلب انتهى أو اتلغى.', 'search', 'لوحة الطلبات', url('requests')) . '</main>',
+    '<main class="wrap page" id="main">' . empty_state('اللينك ده مش شغال', 'يمكن الطلب انتهى أو اتلغى.', 'search', 'لوحة الطلبات', url('requests')) . '</main>',
     ['nav' => 'requests', 'bg' => 'requests']); return; }
 
 $msg = null; $err = null;
@@ -34,7 +34,7 @@ $live = $r['expires_at'] > date('Y-m-d H:i:s') && $r['status'] === 'open';
 
 ob_start(); ?>
 <main class="wrap page" id="main">
-  <?= page_head('طلبك والردود', 'اللينك دا بتاعك — احتفظ بيه عشان تشوف الردود.', 'chat') ?>
+  <?= page_head('طلبك والردود', 'اللينك ده بتاعك — احتفظ بيه عشان تشوف الردود.', 'chat') ?>
   <?= flash($msg, $err) ?>
 
   <section class="card">
@@ -66,7 +66,7 @@ ob_start(); ?>
         <?php foreach ($msgs as $m): ?>
           <li class="<?= (int) $m['from_owner'] ? 'me' : 'them' ?>">
             <?php if (!(int) $m['from_owner']): ?>
-              <span class="ch-who"><?= avatar((string) ($m['sender_name'] ?: 'سائق'), $m['photo_id'], false, 26) ?> <?= e($m['sender_name'] ?: 'سائق') ?></span>
+              <span class="ch-who"><?= avatar((string) ($m['sender_name'] ?: 'سواق'), $m['photo_id'], false, 26) ?> <?= e($m['sender_name'] ?: 'سواق') ?></span>
             <?php endif; ?>
             <p><?= nl2br(e($m['body'])) ?></p>
             <i class="muted"><?= e(since_ar($m['created_at'])) ?></i>

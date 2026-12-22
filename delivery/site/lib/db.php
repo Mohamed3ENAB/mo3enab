@@ -47,7 +47,7 @@ function val(string $sql, array $args = []): mixed { $r = q($sql, $args)->fetch(
 
 function new_id(): string { return bin2hex(random_bytes(16)); }
 
-/** موجود العمود دا في الجدول؟ — بيستخدمه install.php في الترقيات. */
+/** موجود العمود ده في الجدول؟ — بيستخدمه install.php في الترقيات. */
 function column_exists(string $table, string $column): bool {
     return (bool) val(
         'SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS

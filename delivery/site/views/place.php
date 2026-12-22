@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 $pl = $id ? one_place($id) : null;
 if (!$pl) { http_response_code(404); layout('مش موجود',
-    '<main class="wrap page" id="main">' . empty_state('المحل دا مش موجود', 'يمكن اتقفل أو اتشال من الدليل.', 'search', 'كل المحلات', url('places')) . '</main>',
+    '<main class="wrap page" id="main">' . empty_state('المحل ده مش موجود', 'يمكن اتقفل أو اتشال من الدليل.', 'search', 'كل المحلات', url('places')) . '</main>',
     ['nav' => 'places', 'bg' => 'shops']); return; }
 
 $msg = null; $err = null;

@@ -18,7 +18,7 @@ function admin_approve(string $userId): string {
         q('UPDATE places SET is_active = 1 WHERE id = ?', [$u['place_id']]);
     }
     notify($userId, 'مبروك، اتوافق على حسابك 🎉',
-           'دخّل على الداش بورد بتاعتك وابدأ.', dash_url($u['role']), 'sparkle');
+           'ادخل على الداش بورد بتاعتك وابدأ.', dash_url($u['role']), 'sparkle');
     return '';
 }
 
@@ -66,7 +66,7 @@ if (is_post()) {
 
         case 'prov_active':
             q('UPDATE providers SET is_active = ?, is_available = 0 WHERE id = ?', [post('v', 3) === '1' ? 1 : 0, $id]);
-            $msg = 'اتحدّثت حالة السائق.';
+            $msg = 'اتحدّثت حالة السواق.';
             break;
 
         case 'place_active':
@@ -181,7 +181,7 @@ ob_start(); ?>
   <?php if ($section === 'overview'): ?>
   <?= push_card('admin') ?>
   <div class="card center">
-    <?= big_num($st['pending'], $st['pending'] ? 'طلب انضمام مستنّي مراجعتك' : 'مفيش طلبات مستنية مراجعة', '', true) ?>
+    <?= big_num($st['pending'], $st['pending'] ? 'طلب انضمام مستني مراجعتك' : 'مفيش طلبات مستنية مراجعة', '', true) ?>
     <div class="rings-row">
       <?= ring($st['users'] ? (int) round($st['live'] / max(1, $st['drivers']) * 100) : 0, (string) $st['live'], 'متاح دلوقتي', true) ?>
       <?= ring($st['users'] ? (int) round($st['customers'] / max(1, $st['users']) * 100) : 0, (string) $st['users'], 'حساب', true) ?>
@@ -376,7 +376,7 @@ ob_start(); ?>
                 <button class="btn ghost sm"><?= icon('check', 14) ?> رجّعه</button>
               </form>
             <?php else: ?>
-              <form method="post" class="inline" data-confirm="توقف الحساب دا؟"><?= csrf_field() ?>
+              <form method="post" class="inline" data-confirm="توقف الحساب ده؟"><?= csrf_field() ?>
                 <input type="hidden" name="do" value="suspend"><input type="hidden" name="id" value="<?= e($x['id']) ?>">
                 <button class="btn ghost sm danger"><?= icon('close', 14) ?> وقف</button>
               </form>
@@ -466,7 +466,7 @@ ob_start(); ?>
             <?= stars_row((int) $r['stars']) ?>
             <span class="muted small">عن <?= e($r['prov_name'] ?: $r['place_name'] ?: '—') ?>
               · <?= e($r['author_name'] ?: 'مجهول') ?> · <?= e(since_ar($r['created_at'])) ?></span>
-            <form method="post" class="inline mr-auto" data-confirm="تخفي التقييم دا؟"><?= csrf_field() ?>
+            <form method="post" class="inline mr-auto" data-confirm="تخفي التقييم ده؟"><?= csrf_field() ?>
               <input type="hidden" name="do" value="rating_hide"><input type="hidden" name="id" value="<?= e($r['id']) ?>">
               <button class="btn ghost sm danger"><?= icon('eyeoff', 14) ?> اخفي</button>
             </form>
@@ -527,7 +527,7 @@ ob_start(); ?>
               <?= e(money($g['typical_min'])) ?>–<?= e(money($g['typical_max'])) ?> جنيه
               <?= $g['note_ar'] ? ' · ' . e($g['note_ar']) : '' ?></span>
           </div>
-          <form method="post" class="inline" data-confirm="تمسح الخط دا؟"><?= csrf_field() ?>
+          <form method="post" class="inline" data-confirm="تمسح الخط ده؟"><?= csrf_field() ?>
             <input type="hidden" name="do" value="guide_del"><input type="hidden" name="id" value="<?= (int) $g['id'] ?>">
             <button class="btn ghost sm danger"><?= icon('trash', 14) ?></button>
           </form>

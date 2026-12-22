@@ -85,7 +85,7 @@ function attempt_login(string $phone, string $password): array {
         q('UPDATE users SET fail_count = ? WHERE id = ?', [$fails, $u['id']]);
         return ['error' => 'الرقم أو كلمة السر غلط.'];
     }
-    if ($u['status'] === 'suspended') return ['error' => 'الحساب دا موقوف. كلّم الإدارة.'];
+    if ($u['status'] === 'suspended') return ['error' => 'الحساب ده موقوف. كلّم الإدارة.'];
     if ($u['status'] === 'rejected')  return ['error' => 'طلبك اترفض. ' . ($u['reject_reason'] ?: '')];
 
     // كلمة السر قديمة الخوارزمية؟ نجدّد الهاش بهدوء

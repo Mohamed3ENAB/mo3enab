@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 $p = $id ? one_provider($id) : null;
 if (!$p) { http_response_code(404); layout('مش موجود',
-    '<main class="wrap page" id="main">' . empty_state('السائق دا مش موجود', 'يمكن اتوقف أو اتشال من الدليل.', 'search', 'رجوع للدليل', url('')) . '</main>',
+    '<main class="wrap page" id="main">' . empty_state('السواق ده مش موجود', 'يمكن اتوقف أو اتشال من الدليل.', 'search', 'رجوع للدليل', url('')) . '</main>',
     ['nav' => 'home', 'bg' => 'drivers']); return; }
 
 $msg = null; $err = null;

@@ -41,6 +41,7 @@ switch ($seg[0] ?? '') {
     case 'requests': require $view . 'requests.php'; break;
     case 'prices':   require $view . 'prices.php';   break;
     case 'join':     require $view . 'join.php';     break;
+    case 'terms':    require $view . 'terms.php';    break;
     case 'p': $id = $seg[1] ?? ''; require $view . 'provider.php'; break;
     case 'm': $id = $seg[1] ?? ''; require $view . 'place.php';    break;
     case 'd': $token = $seg[1] ?? ''; require $view . 'driver.php'; break;
@@ -90,10 +91,12 @@ switch ($seg[0] ?? '') {
             }
             echo json_encode(['ok' => $ok]);
         } elseif ($act === 'notif/poll') {
-            // أحدث إشعار (حتى لو اتقرا) — عشان منرنّش على إشعار قديم
-            $last = row('SELECT id, title, body, href, is_read FROM notifications WHERE user_id = ?
-                         ORDER BY created_at DESC, id DESC LIMIT 1', [$u['id']]);
-            echo json_encode(['n' => unread_count($u['id']), 'last' => $last], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            // آخر ٥ إشعارات (حتى اللي اتقرت) — التطبيق بيرن على اللي لسه مشافهوش بس.
+            // أكتر من واحد ممكن يتعملوا في نفس الثانية، فمش بنعتمد على «الأحدث» لوحده.
+            $items = rows('SELECT id, title, body, href, is_read FROM notifications WHERE user_id = ?
+                           ORDER BY created_at DESC, is_read ASC, id DESC LIMIT 5', [$u['id']]);
+            echo json_encode(['n' => unread_count($u['id']), 'items' => $items, 'last' => $items[0] ?? null],
+                             JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         } else {
             http_response_code(404);
             echo json_encode(['ok' => false]);

@@ -2,14 +2,14 @@
 declare(strict_types=1);
 
 /**
- * لينك سريع للسائق: /d/{token}
+ * لينك سريع للسواق: /d/{token}
  * بيفتح ويقفل التوفر من غير تسجيل دخول — للسواقين اللي بيفضّلوا
  * لينك محفوظ على الشاشة الرئيسية بدل ما يدخلوا بكلمة سر.
  */
 
 $p = $token ? provider_by_token($token) : null;
 if (!$p) { http_response_code(404); layout('مش موجود',
-    '<main class="wrap page" id="main">' . empty_state('اللينك دا مش شغال', 'كلّم الإدارة عشان تبعتلك لينك جديد.', 'search', 'الصفحة الرئيسية', url('')) . '</main>',
+    '<main class="wrap page" id="main">' . empty_state('اللينك ده مش شغال', 'كلّم الإدارة عشان تبعتلك لينك جديد.', 'search', 'الصفحة الرئيسية', url('')) . '</main>',
     ['nav' => 'home', 'bg' => 'drivers']); return; }
 
 $msg = null;
@@ -26,12 +26,12 @@ if (is_post()) {
             q("UPDATE requests SET status = 'taken', taken_by = ?, taken_at = NOW() WHERE id = ? AND status = 'open'",
               [$p['id'], $rid]);
             if ($req['user_id']) {
-                notify($req['user_id'], 'سائق استلم طلبك 🚗', $p['display_name'] . ' — ' . $p['phone'],
+                notify($req['user_id'], 'سواق استلم طلبك 🚗', $p['display_name'] . ' — ' . $p['phone'],
                        url('dashboard/customer'), 'tuktuk');
             }
             $msg = 'استلمت الطلب. كلّم صاحبه واتفقوا.';
         } else {
-            $msg = 'الطلب دا اتاخد أو اتقفل.';
+            $msg = 'الطلب ده اتاخد أو اتقفل.';
         }
     }
     $p = provider_by_token($token);
@@ -62,17 +62,17 @@ ob_start(); ?>
         <?= icon($live ? 'sleep' : 'bolt', 20) ?> <?= $live ? 'اقفل التوفر' : 'افتح التوفر' ?>
       </button>
     </form>
-    <p class="muted small center">التوفر بينتهي لوحده بعد <?= AVAILABILITY_HOURS ?> ساعات عشان القايمة تفضل صادقة.</p>
+    <p class="muted small center">التوفر بينتهي لوحده بعد <?= AVAILABILITY_HOURS ?> ساعات، عشان القايمة تفضل مظبوطة.</p>
 
     <?php if ($p['user_id']): ?>
-      <a class="linkbtn center" href="<?= url('login') ?>">عندك حساب — ادخل عليه لكل المزايا</a>
+      <a class="linkbtn center" href="<?= url('login') ?>">عندك حساب؟ ادخل عليه عشان تستخدم كل المزايا</a>
     <?php endif; ?>
   </section>
 
   <section class="card">
     <h2><?= icon('board', 18) ?> طلبات مفتوحة</h2>
     <?php if (!$feed): ?>
-      <?= empty_state('مفيش طلبات دلوقتي', 'سيب التوفر مفتوح وهتوصلك.', 'board') ?>
+      <?= empty_state('مفيش طلبات دلوقتي', 'سيب التوفر مفتوح، وأول طلب هيوصلك.', 'board') ?>
     <?php else: ?>
       <div class="cards">
         <?php foreach ($feed as $r) echo request_card($r, true, $p, url('d/' . e($token))); ?>

@@ -6,7 +6,7 @@ declare(strict_types=1);
  *   php -S 127.0.0.1:8090 router.php &
  *   php tests-smoke.php http://127.0.0.1:8090
  *
- * بيعدي على: التنصيب · الدخول · تسجيل سائق بصور · موافقة الإدارة ·
+ * بيعدي على: التنصيب · الدخول · تسجيل سواق بصور · موافقة الإدارة ·
  * الداش بوردات · حماية صور المستندات · نشر طلب · الأيقونات.
  * ⚠️ بيكتب بيانات حقيقية في القاعدة — شغّله على قاعدة تجريبية بس.
  */
@@ -195,37 +195,37 @@ foreach (['approvals', 'drivers', 'places', 'users', 'requests', 'reports', 'set
 }
 http("$BASE/logout");
 
-// ── ٥. تسجيل سائق بصور ───────────────────────────────────────
-group('٥. تسجيل سائق برفع صور');
+// ── ٥. تسجيل سواق بصور ───────────────────────────────────────
+group('٥. تسجيل سواق برفع صور');
 $page = http("$BASE/register/driver");
 $tok  = csrf($page['body']);
-ok('نموذج السائق فيه حقل صورة الحساب', str_contains($page['body'], 'data-avatar-field'));
-ok('نموذج السائق فيه البطاقة والرخصة',
+ok('نموذج السواق فيه حقل صورة الحساب', str_contains($page['body'], 'data-avatar-field'));
+ok('نموذج السواق فيه البطاقة والرخصة',
     str_contains($page['body'], 'name="national_id"') && str_contains($page['body'], 'name="license"'));
 ok('حقول الصور بتقبل صور بس',
     substr_count($page['body'], 'accept="image/png,image/jpeg,image/webp,image/gif"') >= 3);
 
 // ملف مش صورة لازم يترفض
 $r = http("$BASE/register/driver", [
-    '_csrf' => $tok, 'name' => 'سائق الاختبار', 'phone' => $driverPhone,
+    '_csrf' => $tok, 'name' => 'سواق الاختبار', 'phone' => $driverPhone,
     'password' => 'sekka12345', 'password2' => 'sekka12345', 'zone_id' => '1',
     'services' => ['tuktuk'], 'vehicle_note' => 'توك توك أحمر',
 ], ['photo' => $photo, 'national_id' => $pdf, 'license' => $lic]);
 ok('ملف PDF بدل صورة بيترفض', str_contains($r['body'], 'الملفات زي PDF أو Word مش مقبولة'));
-ok('الحساب متعملش لما الرفع بايظ', str_contains($r['body'], 'سجّل كسائق'));
+ok('الحساب متعملش لما الرفع بايظ', str_contains($r['body'], 'سجّل كسواق'));
 
 // الصح
 $page = http("$BASE/register/driver");
 $r = http("$BASE/register/driver", [
-    '_csrf' => csrf($page['body']), 'name' => 'سائق الاختبار', 'phone' => $driverPhone,
+    '_csrf' => csrf($page['body']), 'name' => 'سواق الاختبار', 'phone' => $driverPhone,
     'password' => 'sekka12345', 'password2' => 'sekka12345', 'zone_id' => '1',
     'services' => ['tuktuk', 'delivery'], 'vehicle_note' => 'توك توك أحمر',
 ], ['photo' => $photo, 'national_id' => $idimg, 'license' => $lic]);
 ok('التسجيل بيوصل لصفحة المراجعة', str_contains($r['body'], 'طلبك تحت المراجعة'), 'رد غير متوقع');
-ok('السائق مش ظاهر في الدليل قبل الموافقة', !str_contains(http("$BASE/")['body'], 'سائق الاختبار'));
+ok('السواق مش ظاهر في الدليل قبل الموافقة', !str_contains(http("$BASE/")['body'], 'سواق الاختبار'));
 
 $r = http("$BASE/dashboard/driver");
-ok('داش بورد السائق مقفولة قبل الموافقة', str_contains($r['body'], 'طلبك تحت المراجعة'));
+ok('داش بورد السواق مقفولة قبل الموافقة', str_contains($r['body'], 'طلبك تحت المراجعة'));
 
 // صورة المستند: صاحبها يشوفها.
 // بندوّر على لينك بـ target="_blank" عشان دي لينكات المستندات بس —
@@ -242,7 +242,7 @@ group('٦. موافقة الإدارة');
 $page = http("$BASE/login");
 http("$BASE/login", ['_csrf' => csrf($page['body']), 'phone' => $adminPhone, 'password' => 'sekka12345']);
 $page = http("$BASE/admin/approvals");
-ok('الطلب ظاهر للإدارة', str_contains($page['body'], 'سائق الاختبار'));
+ok('الطلب ظاهر للإدارة', str_contains($page['body'], 'سواق الاختبار'));
 ok('الإدارة بتشوف صور المستندات', str_contains($page['body'], 'docthumb'));
 
 preg_match('/name="id" value="([a-f0-9]{32})"/', $page['body'], $m);
@@ -251,8 +251,8 @@ ok('الموافقة اشتغلت', str_contains($r['body'], 'اتوافق عل�
 http("$BASE/logout");
 
 $home = http("$BASE/")['body'];
-ok('السائق ظهر في الدليل بعد الموافقة', str_contains($home, 'سائق الاختبار'));
-ok('صورة السائق بتتقدّم', (bool) preg_match('/img\.php\?id=[a-f0-9]{32}/', $home));
+ok('السواق ظهر في الدليل بعد الموافقة', str_contains($home, 'سواق الاختبار'));
+ok('صورة السواق بتتقدّم', (bool) preg_match('/img\.php\?id=[a-f0-9]{32}/', $home));
 
 // الصورة المربعة
 preg_match('/img\.php\?id=([a-f0-9]{32})/', $home, $m);
@@ -285,24 +285,24 @@ ok('الطلب ظاهر في اللوحة', str_contains($board, 'محتاج ت�
 ok('🔴 الرقم المخفي مش في الـ HTML خالص', !str_contains($board, $custPhone), 'الرقم ظهر!');
 ok('القناع ظاهر بدل الرقم', str_contains($board, mask_phone($custPhone)));
 
-// ── ٨. السائق بيستلم ─────────────────────────────────────────
-group('٨. السائق بيستلم الطلب');
+// ── ٨. السواق بيستلم ─────────────────────────────────────────
+group('٨. السواق بيستلم الطلب');
 $page = http("$BASE/login");
 http("$BASE/login", ['_csrf' => csrf($page['body']), 'phone' => $driverPhone, 'password' => 'sekka12345']);
 $page = http("$BASE/dashboard/driver");
-ok('داش بورد السائق فتحت بعد الموافقة', str_contains($page['body'], 'افتح التوفر'));
+ok('داش بورد السواق فتحت بعد الموافقة', str_contains($page['body'], 'افتح التوفر'));
 
 $r = http("$BASE/dashboard/driver", ['_csrf' => csrf($page['body']), 'do' => 'avail', 'v' => '1']);
 ok('التوفر بيتفتح', str_contains($r['body'], 'اسمك دلوقتي في المتاحين'));
-ok('السائق بقى في المتاحين', str_contains(http("$BASE/")['body'], 'متاح دلوقتي'));
+ok('السواق بقى في المتاحين', str_contains(http("$BASE/")['body'], 'متاح دلوقتي'));
 
 preg_match('/name="rid" value="([a-f0-9]{32})"/', $r['body'], $m);
 if (!empty($m[1])) {
     $page = http("$BASE/dashboard/driver");
     $r = http("$BASE/dashboard/driver", ['_csrf' => csrf($page['body']), 'do' => 'take', 'rid' => $m[1]]);
-    ok('السائق استلم الطلب', str_contains($r['body'], 'استلمت الطلب'));
+    ok('السواق استلم الطلب', str_contains($r['body'], 'استلمت الطلب'));
 } else {
-    ok('الطلب ظاهر للسائق', false, 'ملقيناش زرار الاستلام');
+    ok('الطلب ظاهر للسواق', false, 'ملقيناش زرار الاستلام');
 }
 http("$BASE/logout");
 
@@ -341,13 +341,25 @@ http("$BASE/logout");
 
 // ── ١٠. الحماية ──────────────────────────────────────────────
 group('١٠. الحماية');
-ok('العميل مش بيدخل داش بورد السائق',
+ok('العميل مش بيدخل داش بورد السواق',
     str_contains(http("$BASE/dashboard/driver")['body'], 'أهلًا بيك تاني'));
 $page = http("$BASE/login");
 $r = http("$BASE/login", ['_csrf' => csrf($page['body']), 'phone' => $driverPhone, 'password' => 'sekka12345']);
 $r = http("$BASE/admin");
-ok('السائق مش بيدخل لوحة الإدارة', !str_contains($r['body'], 'طلبات الانضمام'));
+ok('السواق مش بيدخل لوحة الإدارة', !str_contains($r['body'], 'طلبات الانضمام'));
 http("$BASE/logout");
+
+// ── ١٠ب. إزاي بيشتغل والشروط ───────────────────────────────
+group('١٠ب. إزاي بيشتغل والشروط');
+$t = http("$BASE/terms");
+ok('صفحة «إزاي بيشتغل والشروط» شغّالة', $t['code'] === 200 && str_contains($t['body'], 'مش شركة توصيل'));
+ok('حق السواق مكتوب (مسؤول عن التوصيل + يرفض)', str_contains($t['body'], 'مسؤول عن التوصيل، مش عن الأكل') && str_contains($t['body'], 'يرفض أي حاجة يشك فيها'));
+ok('الأمان والبلاغ والإيقاف مكتوبين', str_contains($t['body'], 'بلّغ الإدارة') && str_contains($t['body'], 'توقف أي حساب فورًا'));
+ok('لينك الشروط في الفوتر', str_contains(http("$BASE/")['body'], 'href="/terms"'));
+ok('موافقة على الشروط في التسجيل', str_contains(http("$BASE/register/driver")['body'], 'بتسجيلك انت موافق'));
+ok('نوع «مشروع من البيت» في تسجيل المحل', str_contains(http("$BASE/register/merchant")['body'], 'مشروع من البيت'));
+$rq = http("$BASE/requests?kind=goods")['body'];
+ok('لينك «اطلب دليفري» بيفتح الفورم على النوع الصح', (bool) preg_match('/id="ask"\s+open/', $rq) && (bool) preg_match('/value="goods"\s+checked/', $rq));
 
 // ── ١١. الإشعارات (الموبايل + جوّه التطبيق) ─────────────────
 group('١١. الإشعارات');
@@ -386,8 +398,9 @@ http("$BASE/logout");
 $page = http("$BASE/login");
 http("$BASE/login", ['_csrf' => csrf($page['body']), 'phone' => $driverPhone, 'password' => 'sekka12345']);
 $poll = json_decode(http("$BASE/notif/poll")['body'], true);
-ok('السواق وصله «طلب جديد» على طول', str_contains((string) ($poll['last']['title'] ?? ''), 'طلب جديد') && ($poll['n'] ?? 0) > 0,
-   (string) ($poll['last']['title'] ?? 'مفيش'));
+$titles = array_map(fn($x) => (string) $x['title'], $poll['items'] ?? []);
+ok('السواق وصله «طلب جديد» على طول', ($poll['n'] ?? 0) > 0 && (bool) array_filter($titles, fn($t) => str_contains($t, 'طلب جديد')),
+   implode(' | ', $titles) ?: 'مفيش');
 http("$BASE/logout");
 
 @unlink($JAR);

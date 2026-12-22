@@ -4,7 +4,7 @@ declare(strict_types=1);
 $p = $ptoken ? provider_by_token($ptoken) : null;
 $r = $reqId ? one_request($reqId) : null;
 if (!$p || !$r) { http_response_code(404); layout('مش موجود',
-    '<main class="wrap page" id="main">' . empty_state('اللينك دا مش شغال', 'يمكن الطلب انتهى.', 'search', 'لوحة الطلبات', url('requests')) . '</main>',
+    '<main class="wrap page" id="main">' . empty_state('اللينك ده مش شغال', 'يمكن الطلب انتهى.', 'search', 'لوحة الطلبات', url('requests')) . '</main>',
     ['nav' => 'requests', 'bg' => 'requests']); return; }
 
 $msg = null; $err = null;
@@ -50,7 +50,7 @@ ob_start(); ?>
   <section class="card chatcard">
     <h2><?= icon('chat', 18) ?> المحادثة</h2>
     <?php if (!$msgs): ?>
-      <?= empty_state('ابدأ الكلام', 'اكتب سعرك ومتى تقدر توصل.', 'send') ?>
+      <?= empty_state('ابدأ الكلام', 'اكتب سعرك، وإمتى تقدر توصل.', 'send') ?>
     <?php else: ?>
       <ul class="chat">
         <?php foreach ($msgs as $m): $mine = !(int) $m['from_owner']; ?>
@@ -70,7 +70,7 @@ ob_start(); ?>
         <button class="btn call" data-sfx="tap"><?= icon('send', 18) ?></button>
       </form>
     <?php else: ?>
-      <p class="muted center pad">الطلب اتقفل أو سائق تاني استلمه.</p>
+      <p class="muted center pad">الطلب اتقفل أو سواق تاني استلمه.</p>
     <?php endif; ?>
   </section>
 

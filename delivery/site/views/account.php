@@ -19,7 +19,7 @@ if (is_post()) {
             }
             q('UPDATE users SET name = ?, avatar_id = ?, hide_phone = ? WHERE id = ?',
               [$name, $avatarId, isset($_POST['hide_phone']) ? 1 : 0, $u['id']]);
-            // الصورة تمشي مع ملف السائق أو المحل كمان
+            // الصورة تمشي مع ملف السواق أو المحل كمان
             if ($u['provider_id']) q('UPDATE providers SET display_name = ?, photo_id = ? WHERE id = ?', [$name, $avatarId, $u['provider_id']]);
             if ($u['place_id'] && !empty($a['id'])) q('UPDATE places SET photo_id = ? WHERE id = ?', [$avatarId, $u['place_id']]);
             $msg = 'البيانات اتحفظت.';
@@ -30,7 +30,7 @@ if (is_post()) {
             $new = (string) ($_POST['password'] ?? '');
             if (!password_verify($cur, $u['pass_hash']))     { $err = 'كلمة السر الحالية غلط.'; break; }
             if ($p = password_problem($new))                 { $err = $p; break; }
-            if ($new !== (string) ($_POST['password2'] ?? '')) { $err = 'كلمتين السر مش زي بعض.'; break; }
+            if ($new !== (string) ($_POST['password2'] ?? '')) { $err = 'كلمة السر والتأكيد مش زي بعض.'; break; }
             q('UPDATE users SET pass_hash = ? WHERE id = ?', [hash_password($new), $u['id']]);
             $msg = 'كلمة السر اتغيّرت.';
             break;

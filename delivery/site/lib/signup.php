@@ -18,9 +18,9 @@ function read_signup_basics(): array {
 
     if (mb_strlen($d['name']) < 3)        $err[] = 'اكتب اسمك كامل (٣ حروف على الأقل).';
     if (!valid_phone($d['phone']))        $err[] = 'الرقم لازم يبدأ بصفر ويكون ١١ رقم.';
-    elseif (user_by_phone($d['phone']))   $err[] = 'الرقم دا مسجّل عندنا قبل كده. جرّب تسجّل دخول.';
+    elseif (user_by_phone($d['phone']))   $err[] = 'الرقم ده مسجّل عندنا قبل كده. جرّب تسجّل دخول.';
     if ($p = password_problem($d['pass'])) $err[] = $p;
-    elseif ($d['pass'] !== $d['pass2'])   $err[] = 'كلمتين السر مش زي بعض.';
+    elseif ($d['pass'] !== $d['pass2'])   $err[] = 'كلمة السر والتأكيد مش زي بعض.';
     if ($d['zone_id'] <= 0)               $err[] = 'اختار المنطقة بتاعتك.';
 
     return ['errors' => $err, 'data' => $d];

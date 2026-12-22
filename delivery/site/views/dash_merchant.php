@@ -97,6 +97,18 @@ ob_start(); ?>
     <?= stat_card('إشعارات', unread_count($u['id']), 'bell', 'd') ?>
   </div>
 
+  <section class="card push-card ask-deliv">
+    <span class="pc-ic"><?= icon('delivery', 22) ?></span>
+    <div class="pc-tx">
+      <b>محتاج دليفري يوصّل لزبون؟</b>
+      <p>انشر طلب، والسواقين المتاحين والقريبين يوصلهم إشعار على طول ويكلّموك.</p>
+      <div class="pc-act">
+        <a class="btn call" href="<?= url('requests?kind=delivery#ask') ?>" data-sfx="tap"><?= icon('plus', 17) ?> اطلب دليفري</a>
+        <a class="linkbtn" href="<?= url('') ?>">شوف مين متاح دلوقتي</a>
+      </div>
+    </div>
+  </section>
+
   <section class="card accent-a">
     <h2><?= icon('store', 18) ?> بيانات المحل</h2>
     <form method="post" enctype="multipart/form-data" class="form">

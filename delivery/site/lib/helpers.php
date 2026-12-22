@@ -21,6 +21,7 @@ const CATEGORIES = [
     'stationery'  => 'مكتبة',
     'hardware'    => 'أدوات ومستلزمات',
     'phones'      => 'موبايلات',
+    'home'        => 'مشروع من البيت',
     'other'       => 'غير كده',
 ];
 const REPORT_REASONS = [
@@ -40,12 +41,12 @@ const DOC_KINDS = [
 const ROLE_NAMES = [
     'admin'    => 'الإدارة',
     'customer' => 'عميل',
-    'driver'   => 'سائق',
+    'driver'   => 'سواق',
     'merchant' => 'صاحب محل',
 ];
 const REQUEST_STATUS = [
     'open'      => 'مفتوح',
-    'taken'     => 'سائق استلمه',
+    'taken'     => 'سواق استلمه',
     'done'      => 'خلص',
     'cancelled' => 'اتلغى',
 ];

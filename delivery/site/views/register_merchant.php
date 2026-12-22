@@ -94,7 +94,7 @@ ob_start(); ?>
 
       <fieldset data-step="2">
         <?= field('اسم صاحب المحل', '<input type="text" name="name" maxlength="80" required placeholder="اسمك بالكامل" value="' . $old('name') . '">', '', true) ?>
-        <?= field('رقم الموبايل', '<input type="tel" name="phone" inputmode="numeric" required placeholder="01xxxxxxxxx" value="' . $old('phone') . '">', 'دا رقم الدخول ورقم المحل في الدليل.', true) ?>
+        <?= field('رقم الموبايل', '<input type="tel" name="phone" inputmode="numeric" required placeholder="01xxxxxxxxx" value="' . $old('phone') . '">', 'ده رقم الدخول ورقم المحل في الدليل.', true) ?>
         <?= field('رقم واتساب', '<input type="tel" name="whatsapp" inputmode="numeric" placeholder="لو مختلف" value="' . $old('whatsapp') . '">') ?>
         <div class="two">
           <?= field('كلمة السر', password_field('password', '٨ حروف على الأقل'), '', true) ?>
@@ -120,6 +120,7 @@ ob_start(); ?>
           <button type="button" class="btn ghost" data-wz-prev>السابق</button>
           <button class="btn call big" data-sfx="ok"><?= icon('send', 18) ?> ابعت الطلب</button>
         </div>
+        <p class="muted small terms-ok"><?= icon('info', 13) ?> بتسجيلك انت موافق على <a href="<?= url('terms') ?>" target="_blank">إزاي بيشتغل والشروط</a>.</p>
       </fieldset>
     </form>
 

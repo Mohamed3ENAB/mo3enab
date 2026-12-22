@@ -26,6 +26,8 @@ if (is_post() && post('do') === 'new') {
 }
 
 $list  = open_requests();
+$preKind = get('kind', 20);
+$preKind = isset(SERVICES[$preKind]) ? $preKind : '';
 $zones = all_zones();
 
 ob_start(); ?>
@@ -34,7 +36,7 @@ ob_start(); ?>
 
   <?= $err ? '<p class="msg bad">' . icon('alert', 16) . ' ' . e($err) . '</p>' : '' ?>
 
-  <details class="card accent-a askbox" <?= $err ? 'open' : '' ?>>
+  <details class="card accent-a askbox" id="ask" <?= ($err || $preKind) ? 'open' : '' ?>>
     <summary class="ask-sum"><span class="ask-ic"><?= icon('plus', 20) ?></span>
       <span><b>اطلب دلوقتي</b><i>سواق، توك توك، أو نقل بضاعة</i></span>
     </summary>
@@ -46,7 +48,7 @@ ob_start(); ?>
       <div class="pickchips radio small">
         <?php foreach (SERVICES as $k => $label): ?>
           <label class="pchip <?= bubble_class($k) ?>">
-            <input type="radio" name="kind" value="<?= e($k) ?>" <?= $k === 'delivery' ? 'checked' : '' ?>>
+            <input type="radio" name="kind" value="<?= e($k) ?>" <?= $k === ($preKind ?: 'delivery') ? 'checked' : '' ?>>
             <span><?= icon($k, 17) ?> <?= e($label) ?></span>
           </label>
         <?php endforeach; ?>
@@ -60,7 +62,7 @@ ob_start(); ?>
         <p class="muted small"><?= icon('user', 13) ?> الطلب هيتنشر باسمك، ورقمك <?= e($u['phone']) ?>.</p>
       <?php else: ?>
         <?= field('رقمك', '<input type="tel" name="phone" inputmode="numeric" required placeholder="01xxxxxxxxx">',
-              'محتاجينه عشان السائق يوصلك.', true) ?>
+              'محتاجينه عشان السواق يوصلك.', true) ?>
       <?php endif; ?>
 
       <label class="switch-row">
@@ -75,7 +77,7 @@ ob_start(); ?>
   </details>
 
   <?php if (!$list): ?>
-    <?= empty_state('مفيش طلبات مفتوحة', 'كن أول واحد يكتب طلب.', 'board') ?>
+    <?= empty_state('مفيش طلبات مفتوحة', 'خليك أول واحد يكتب طلب.', 'board') ?>
   <?php else: ?>
     <div class="cards">
       <?php foreach ($list as $r) echo request_card($r); ?>
@@ -85,7 +87,7 @@ ob_start(); ?>
   <?php if (!$u): ?>
     <section class="joincta card glass">
       <div><h3><?= icon('bolt', 18) ?> بحساب بتتابع طلبك أحسن</h3>
-      <p class="muted small">هتشوف مين استلم الطلب، وتقفله، وتقيّم السائق.</p></div>
+      <p class="muted small">هتشوف مين استلم الطلب، وتقفله، وتقيّم السواق.</p></div>
       <a class="btn call sm" href="<?= url('register/customer') ?>">اعمل حساب</a>
     </section>
   <?php endif; ?>

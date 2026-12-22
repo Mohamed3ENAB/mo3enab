@@ -128,7 +128,7 @@ if (!$fatal && !$hasAdmin && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     if (mb_strlen($name) < 3)        $err = 'اكتب اسمك.';
     elseif (!valid_phone($phone))    $err = 'الرقم لازم يبدأ بصفر ويكون ١١ رقم.';
     elseif (mb_strlen($pass) < 8)    $err = 'كلمة السر لازم ٨ حروف على الأقل.';
-    elseif ($pass !== (string) ($_POST['password2'] ?? '')) $err = 'كلمتين السر مش زي بعض.';
+    elseif ($pass !== (string) ($_POST['password2'] ?? '')) $err = 'كلمة السر والتأكيد مش زي بعض.';
 
     if (!$err) {
         try {
@@ -137,7 +137,7 @@ if (!$fatal && !$hasAdmin && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             seed($steps);
 
             if (val('SELECT COUNT(*) FROM users WHERE phone = ?', [$phone])) {
-                $err = 'الرقم دا مسجّل قبل كده. اختار رقم تاني أو ادخل من صفحة الدخول.';
+                $err = 'الرقم ده مسجّل قبل كده. اختار رقم تاني أو ادخل من صفحة الدخول.';
             } else {
                 q('INSERT INTO users (id, role, name, phone, pass_hash, status) VALUES (?,?,?,?,?,?)',
                   [new_id(), 'admin', $name, $phone, password_hash($pass, PASSWORD_DEFAULT), 'active']);
@@ -182,7 +182,7 @@ $installedAlready = $hasAdmin && !$done;
     <p class="msg ok">التطبيق متنصّب خلاص.</p>
     <div class="note-box">
       <div><b>خطوة أخيرة مهمة: امسح ملف install.php.</b>
-      <span>سيبانه مفتوح خطر. امسحه من مدير الملفات في هوستنجر.</span></div>
+      <span>لو فضل موجود ده خطر. امسحه من مدير الملفات في هوستنجر.</span></div>
     </div>
     <a class="btn call wide" href="./login">روح لصفحة الدخول</a>
 
@@ -193,7 +193,7 @@ $installedAlready = $hasAdmin && !$done;
     </ul>
     <div class="note-box">
       <div><b>🔴 امسح ملف install.php دلوقتي.</b>
-      <span>من مدير الملفات في هوستنجر. سيبانه معناه إن أي حد يقدر يفتحه.</span></div>
+      <span>من مدير الملفات في هوستنجر. لو فضل موجود، أي حد يقدر يفتحه.</span></div>
     </div>
     <a class="btn call wide big" href="./login">ادخل بحساب الإدارة</a>
 
@@ -207,7 +207,7 @@ $installedAlready = $hasAdmin && !$done;
             <?= $ok ? '✓' : '!' ?>
           </span>
           <div class="dl-main"><b><?= e($label) ?></b>
-            <span class="muted small"><?= $ok ? 'موجودة' : (in_array($label, $mustHave, true) ? 'ناقصة — لازم تتفعّل' : 'مش موجودة — التطبيق هيشتغل بدونها') ?></span>
+            <span class="muted small"><?= $ok ? 'موجودة' : (in_array($label, $mustHave, true) ? 'ناقصة — لازم تتفعّل' : 'مش موجودة — التطبيق هيشتغل من غيرها') ?></span>
           </div>
         </li>
       <?php endforeach; ?>
