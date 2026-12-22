@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const ASSET_V = '10';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
+const ASSET_V = '11';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
 
 /**
  * أيقونة من مجموعة Solar (CC BY 4.0 — 480 Design).
@@ -218,6 +218,36 @@ function site_footer(): string {
       . '</footer>';
 }
 
+/**
+ * كارت «فعّل الإشعارات». الجافاسكريبت هو اللي بيقرر يبيّن أنهي حالة:
+ * off (زرار التفعيل) · on (شغّالة) · ios (لازم يتضاف للشاشة الأول) · denied · nosupport.
+ */
+function push_card(string $role): string {
+    $why = [
+        'admin'    => 'يوصلك تنبيه بصوت أول ما حد يطلب ينضم أو يبعت بلاغ — حتى لو التطبيق مقفول.',
+        'driver'   => 'يوصلك تنبيه بصوت أول ما حد ينشر طلب يناسبك، أو يرد عليك — حتى لو التطبيق مقفول.',
+        'merchant' => 'يوصلك تنبيه بصوت أول ما حسابك يتراجع، أو حد يقيّم محلك.',
+        'customer' => 'يوصلك تنبيه بصوت أول ما سواق يستلم طلبك أو يرد عليك — حتى لو التطبيق مقفول.',
+        'pending'  => 'يوصلك تنبيه بصوت أول ما الإدارة تراجع طلبك.',
+    ][$role] ?? 'يوصلك تنبيه بصوت بكل جديد.';
+    return '<section class="card push-card" data-push-card hidden>'
+      . '<span class="pc-ic">' . icon('bell', 22) . '</span>'
+      . '<div class="pc-tx">'
+      .   '<b data-push-show="off ios denied nosupport">فعّل الإشعارات على موبايلك</b>'
+      .   '<b data-push-show="on" hidden>الإشعارات شغّالة على الجهاز ده ✅</b>'
+      .   '<p data-push-show="off on">' . e($why) . '</p>'
+      .   '<p data-push-show="ios" hidden>على الآيفون: ضيف «في السكة» للشاشة الرئيسية الأول '
+      .     '(زرار المشاركة ← «إضافة إلى الشاشة الرئيسية»)، وافتحه من الأيقونة، وبعدين فعّل الإشعارات من هنا.</p>'
+      .   '<p data-push-show="denied" hidden>الإشعارات مقفولة للموقع ده. افتحها من إعدادات المتصفح ← إعدادات المواقع ← الإشعارات، وبعدين ارجع هنا.</p>'
+      .   '<p data-push-show="nosupport" hidden>المتصفح ده مش بيدعم الإشعارات. افتح الموقع من كروم أو من سفاري على آيفون.</p>'
+      .   '<div class="pc-act">'
+      .     '<button type="button" class="btn call" data-push-on data-push-show="off">' . icon('bell', 17) . ' فعّل الإشعارات</button>'
+      .     '<button type="button" class="btn ghost sm" data-push-test data-push-show="on" hidden>' . icon('bell', 15) . ' جرّب إشعار</button>'
+      .     '<button type="button" class="linkbtn" data-push-stop data-push-show="on" hidden>إيقاف على الجهاز ده</button>'
+      .   '</div>'
+      . '</div></section>';
+}
+
 /** توقيع وحقوق النشر — بيظهر في آخر كل صفحة. */
 function site_signature(): string {
     return '<div class="signature">'
@@ -341,6 +371,8 @@ function layout(string $title, string $body, array $opts = []): void {
 <link rel="icon" href="<?= url('assets/icons/icon-32.png') ?>" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="<?= url('assets/icons/icon-180.png') ?>">
 <link rel="manifest" href="<?= url('manifest.webmanifest') ?>">
+<meta name="app-base" content="<?= e(url('')) ?>">
+<?php if (current_user()): ?><meta name="csrf" content="<?= e(csrf_token()) ?>"><?php endif; ?>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="في السكة">

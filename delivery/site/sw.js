@@ -2,7 +2,7 @@
    الهدف: الصفحات تفتح بسرعة، ولو النت قطع تبان صفحة محترمة
    بدل شاشة الديناصور. مفيش كاش لأي صفحة فيها بيانات حساب. */
 
-const CACHE = 'sekka-v9';
+const CACHE = 'sekka-v10';
 const SHELL = [
   'offline.html', 'assets/app.css', 'assets/theme.css', 'assets/app.js',
   'assets/icons/favicon.svg',
@@ -55,4 +55,57 @@ self.addEventListener('fetch', (ev) => {
       fetch(req).catch(() => caches.match('offline.html'))
     );
   }
+});
+
+/* ── إشعارات الموبايل ─────────────────────────────────────────
+   السيرفر بيبعت رسالة مشفّرة، والمتصفح بيفكّها ويسلّمها هنا.
+   الصوت هو صوت إشعارات الموبايل نفسه (المتصفح مش بيسمح بصوت مخصوص). */
+self.addEventListener('push', (ev) => {
+  let d = {};
+  try { d = ev.data ? ev.data.json() : {}; } catch (e) { d = { title: 'في السكة', body: ev.data ? ev.data.text() : '' }; }
+  const title = d.title || 'في السكة';
+  const opts = {
+    body: d.body || '',
+    icon: 'assets/icons/icon-192.png',
+    badge: 'assets/icons/badge-96.png',
+    dir: 'rtl',
+    lang: 'ar',
+    tag: d.tag || 'sekka',
+    renotify: true,            // يرن تاني حتى لو فيه إشعار قديم بنفس النوع
+    silent: false,
+    vibrate: [180, 80, 180, 80, 260],
+    timestamp: Date.now(),
+    data: { url: d.url || './', id: d.id || '' },
+  };
+  ev.waitUntil(Promise.all([
+    self.registration.showNotification(title, opts).catch(() => {}),
+    // لو التطبيق مفتوح: نقوله يرن ويحدّث الجرس (مستقل عن إشعار الموبايل)
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) =>
+      list.forEach((c) => c.postMessage({ type: 'sekka-push', id: d.id || '', title, body: d.body || '', url: d.url || '' }))
+    ),
+  ]));
+});
+
+self.addEventListener('notificationclick', (ev) => {
+  ev.notification.close();
+  const target = new URL((ev.notification.data && ev.notification.data.url) || './', self.registration.scope).href;
+  ev.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const c of list) {
+        if (new URL(c.url).origin === location.origin && 'focus' in c) {
+          return c.focus().then((w) => (w && 'navigate' in w ? w.navigate(target) : null)).catch(() => self.clients.openWindow(target));
+        }
+      }
+      return self.clients.openWindow(target);
+    })
+  );
+});
+
+// المتصفح غيّر الاشتراك لوحده (بيحصل نادرًا) — نسجّل الجديد
+self.addEventListener('pushsubscriptionchange', (ev) => {
+  ev.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) =>
+      list.forEach((c) => c.postMessage({ type: 'sekka-resub' }))
+    )
+  );
 });

@@ -199,3 +199,23 @@ CREATE TABLE IF NOT EXISTS price_guide (
   note_ar      VARCHAR(140) NULL,
   is_active    TINYINT(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- إشعارات الموبايل (Web Push). الكود بيعملهم لوحده لو مش موجودين،
+-- بس هنا عشان التنصيب الجديد يبقى كامل.
+CREATE TABLE IF NOT EXISTS app_kv (
+  k  VARCHAR(40) PRIMARY KEY,
+  v  TEXT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS push_subs (
+  id          CHAR(32) PRIMARY KEY,
+  user_id     CHAR(32) NOT NULL,
+  ep_hash     CHAR(64) NOT NULL UNIQUE,
+  endpoint    TEXT NOT NULL,
+  p256dh      VARCHAR(120) NOT NULL,
+  auth        VARCHAR(48) NOT NULL,
+  ua          VARCHAR(160) NULL,
+  created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  last_ok     DATETIME NULL,
+  KEY (user_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

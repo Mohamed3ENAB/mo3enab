@@ -8,6 +8,7 @@ require __DIR__ . '/lib/ui.php';
 require __DIR__ . '/lib/images.php';
 require __DIR__ . '/lib/queries.php';
 require __DIR__ . '/lib/signup.php';
+require __DIR__ . '/lib/push.php';
 require __DIR__ . '/views/_parts.php';
 
 start_session();
@@ -60,6 +61,44 @@ switch ($seg[0] ?? '') {
         }
         break;
     case 'account':  require $view . 'account.php'; break;
+
+    // ── الإشعارات: اشتراك الموبايل + فحص الجديد ─────────────────
+    case 'push':
+    case 'notif':
+        header('Content-Type: application/json; charset=utf-8');
+        header('Cache-Control: no-store');
+        $u = current_user();
+        $act = $seg[0] . '/' . ($seg[1] ?? '');
+        if ($act === 'push/key') {
+            echo json_encode(['key' => push_public_key()]);
+            break;
+        }
+        if (!$u) { http_response_code(401); echo json_encode(['ok' => false]); break; }
+        if ($act === 'push/sub' && is_post()) {
+            $ok = push_subscribe($u['id'], post('endpoint', 1000), post('p256dh', 120), post('auth', 48));
+            if (!$ok) http_response_code(422);
+            echo json_encode(['ok' => $ok]);
+        } elseif ($act === 'push/unsub' && is_post()) {
+            push_unsubscribe($u['id'], post('endpoint', 1000));
+            echo json_encode(['ok' => true]);
+        } elseif ($act === 'push/test' && is_post()) {
+            // إشعار تجربة لنفس الشخص — مرة كل ١٠ ثواني بالكتير
+            $ok = (time() - (int) ($_SESSION['push_test_at'] ?? 0)) >= 10;
+            if ($ok) {
+                $_SESSION['push_test_at'] = time();
+                notify($u['id'], 'تجربة الإشعارات 🔔', 'كده الإشعارات شغّالة على الجهاز ده.', url(dash_path($u['role'])), 'bell');
+            }
+            echo json_encode(['ok' => $ok]);
+        } elseif ($act === 'notif/poll') {
+            // أحدث إشعار (حتى لو اتقرا) — عشان منرنّش على إشعار قديم
+            $last = row('SELECT id, title, body, href, is_read FROM notifications WHERE user_id = ?
+                         ORDER BY created_at DESC, id DESC LIMIT 1', [$u['id']]);
+            echo json_encode(['n' => unread_count($u['id']), 'last' => $last], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        } else {
+            http_response_code(404);
+            echo json_encode(['ok' => false]);
+        }
+        break;
     case 'fav':      require $view . 'fav.php';     break;
 
     // ── الداش بوردات ───────────────────────────────────────────

@@ -469,3 +469,29 @@ a, .linkbtn, .back-btn { color: var(--brand-ink); }
 .signature .sig-beta { color: var(--brand-ink); font-weight: 600; }
 .signature .sig-copy { font-size: 11px; letter-spacing: .01em; }
 body.app .signature { padding-bottom: 6px; }
+
+/* ── كارت «فعّل الإشعارات» + رنّة الجرس ─────────────────────── */
+.push-card { display: flex; gap: 12px; align-items: flex-start; }
+.push-card[hidden] { display: none; }
+.push-card .pc-ic {
+  flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+  background: var(--brand-grad); color: #fff; box-shadow: var(--sh-brand);
+}
+.push-card .pc-tx { flex: 1; min-width: 0; }
+.push-card .pc-tx b { display: block; font-size: 1rem; color: var(--ink); }
+.push-card .pc-tx p { margin: 4px 0 0; font-size: .86rem; line-height: 1.7; color: var(--ink2); }
+.push-card .pc-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 10px; }
+.push-card .pc-act [hidden] { display: none; }
+.push-card[data-state="off"] { box-shadow: var(--gloss), 0 0 0 1.5px rgba(var(--brand-rgb), .35), var(--sh-2); }
+.push-card[data-state="on"] .pc-ic { background: rgba(22,163,74,.12); color: var(--good); box-shadow: none; }
+.push-card[data-state="on"] .pc-act { margin-top: 6px; }
+.push-card[data-state="denied"] .pc-ic,
+.push-card[data-state="nosupport"] .pc-ic { background: var(--fill); color: var(--ink3); box-shadow: none; }
+.push-card[data-state="ios"] .pc-ic { background: var(--brand-soft); color: var(--brand-ink); box-shadow: none; }
+
+.tb-btn.bell.ring svg { animation: bellRing .9s ease; transform-origin: 50% 4px; }
+@keyframes bellRing {
+  0%,100% { transform: rotate(0); } 15% { transform: rotate(16deg); } 30% { transform: rotate(-14deg); }
+  45% { transform: rotate(10deg); } 60% { transform: rotate(-8deg); } 75% { transform: rotate(4deg); }
+}
+@media (prefers-reduced-motion: reduce) { .tb-btn.bell.ring svg { animation: none; } }

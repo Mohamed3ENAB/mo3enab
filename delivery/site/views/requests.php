@@ -19,6 +19,7 @@ if (is_post() && post('do') === 'new') {
         q('INSERT INTO requests (id, user_id, zone_id, kind, body, contact_phone, hide_phone, owner_token, expires_at)
            VALUES (?,?,?,?,?,?,?,?, DATE_ADD(NOW(), INTERVAL 12 HOUR))',
           [new_id(), $u['id'] ?? null, $zone ?: null, $kind ?: null, $body, $phone, $hide, $token]);
+        notify_new_request($kind ?: null, $zone ?: null, $body, $u['id'] ?? null);
         set_flash('ok', 'طلبك اتنشر. السواقين هيشوفوه.');
         redirect('t/' . $token);
     }

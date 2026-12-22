@@ -67,6 +67,8 @@ ob_start(); ?>
 
   <?= flash($msg, $err) ?>
 
+  <?= push_card('merchant') ?>
+
   <section class="card avail <?= $open ? 'on' : 'off' ?>">
     <div class="av-txt">
       <span class="state <?= $open ? 'on' : 'off' ?>"><span class="beacon"><i></i><i></i></span><?= $open ? 'المحل فاتح' : 'المحل قافل' ?></span>

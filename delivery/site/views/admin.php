@@ -179,6 +179,7 @@ ob_start(); ?>
 
 <?php if ($section === 'overview'): ?>
   <?php if ($section === 'overview'): ?>
+  <?= push_card('admin') ?>
   <div class="card center">
     <?= big_num($st['pending'], $st['pending'] ? 'طلب انضمام مستنّي مراجعتك' : 'مفيش طلبات مستنية مراجعة', '', true) ?>
     <div class="rings-row">

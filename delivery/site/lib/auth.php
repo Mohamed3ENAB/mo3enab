@@ -181,8 +181,39 @@ function password_problem(string $p): ?string {
 
 function notify(string $userId, string $title, string $body = '', string $href = '', string $icon = 'info'): void {
     if ($userId === '') return;
+    $id = new_id();
     q('INSERT INTO notifications (id, user_id, title, body, href, icon) VALUES (?,?,?,?,?,?)',
-      [new_id(), $userId, mb_substr($title, 0, 120), mb_substr($body, 0, 300), mb_substr($href, 0, 160), $icon]);
+      [$id, $userId, mb_substr($title, 0, 120), mb_substr($body, 0, 300), mb_substr($href, 0, 160), $icon]);
+    // ونفس الإشعار يوصل الموبايل (لو صاحبه فعّل الإشعارات) — بيتبعت بعد ما الصفحة تخلص
+    if (function_exists('push_queue')) {
+        push_queue($userId, ['id' => $id, 'title' => mb_substr($title, 0, 120), 'body' => mb_substr($body, 0, 200),
+                             'url' => $href !== '' ? $href : url(''), 'tag' => $icon]);
+    }
+}
+
+/**
+ * طلب جديد اتنشر ← نبلّغ السواقين اللي ممكن يلحقوه:
+ * المتاحين دلوقتي (في أي منطقة) + سواقين نفس المنطقة، بشرط إنهم بيشتغلوا نوع الطلب ده.
+ */
+function notify_new_request(?string $kind, ?int $zoneId, string $body, ?string $posterId = null): void {
+    $args = [];
+    $kindSql = '';
+    if ($kind) {   // الصيغة العادية "tuktuk,delivery" — ومعاها JSON لو فيه بيانات قديمة
+        $kindSql = 'AND (FIND_IN_SET(?, p.services) OR p.services LIKE ?)';
+        array_push($args, $kind, '%"' . $kind . '"%');
+    }
+    $args[] = (int) $zoneId;
+    $rows = rows("SELECT DISTINCT p.user_id FROM providers p JOIN users u ON u.id = p.user_id
+                  WHERE p.is_active = 1 AND u.status = 'active' AND u.role = 'driver' $kindSql
+                    AND ( (p.is_available = 1 AND p.available_at > DATE_SUB(NOW(), INTERVAL " . AVAILABILITY_HOURS . " HOUR))
+                          OR p.zone_id = ? )
+                  LIMIT 80", $args);
+    $title = 'طلب جديد' . ($kind && isset(SERVICES[$kind]) ? ' — ' . SERVICES[$kind] : '') . ' 📣';
+    foreach ($rows as $r) {
+        if ($r['user_id'] && $r['user_id'] !== $posterId) {
+            notify($r['user_id'], $title, mb_substr($body, 0, 120), url('dashboard/driver'), 'board');
+        }
+    }
 }
 
 function notify_admins(string $title, string $body = '', string $href = '', string $icon = 'info'): void {

@@ -20,6 +20,7 @@ if (is_post()) {
                VALUES (?,?,?,?,?,?,?,?, DATE_ADD(NOW(), INTERVAL 12 HOUR))',
               [$rid, $u['id'], $zone ?: $u['zone_id'], $kind ?: null, $body, $u['phone'],
                isset($_POST['hide_phone']) ? 1 : 0, new_id()]);
+            notify_new_request($kind ?: null, (int) ($zone ?: $u['zone_id']), $body, $u['id']);
             $msg = 'طلبك اتنشر. السواقين المتاحين هيشوفوه.';
             break;
 
@@ -65,6 +66,8 @@ ob_start(); ?>
   </header>
 
   <?= flash($msg, $err) ?>
+
+  <?= push_card('customer') ?>
 
   <div class="card center">
     <?= big_num($openN, $openN ? 'طلب مفتوح بيستنى سائق' : 'مفيش طلبات مفتوحة دلوقتي', '', true) ?>

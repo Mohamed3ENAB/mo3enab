@@ -349,6 +349,47 @@ $r = http("$BASE/admin");
 ok('السائق مش بيدخل لوحة الإدارة', !str_contains($r['body'], 'طلبات الانضمام'));
 http("$BASE/logout");
 
+// ── ١١. الإشعارات (الموبايل + جوّه التطبيق) ─────────────────
+group('١١. الإشعارات');
+$k = json_decode(http("$BASE/push/key")['body'], true);
+$raw = base64_decode(strtr((string) ($k['key'] ?? ''), '-_', '+/'));
+ok('مفتاح الإشعارات (VAPID) بيتولّد لوحده', strlen($raw) === 65 && $raw[0] === "\x04");
+ok('فحص الإشعارات محتاج دخول', http("$BASE/notif/poll")['code'] === 401);
+$sw = (string) @file_get_contents(__DIR__ . '/sw.js');
+ok('السيرفس وركر بيستقبل الإشعارات ويفتح الصفحة',
+    str_contains($sw, "addEventListener('push'") && str_contains($sw, "addEventListener('notificationclick'"));
+$bi = @getimagesize(__DIR__ . '/assets/icons/badge-96.png');
+ok('أيقونة الإشعار الصغيرة 96×96', $bi && $bi[0] === 96 && $bi[1] === 96);
+
+// العميل بينشر طلب دليفري ← السواق (دليفري، نفس المنطقة) يوصله «طلب جديد»
+$page = http("$BASE/login");
+http("$BASE/login", ['_csrf' => csrf($page['body']), 'phone' => $custPhone, 'password' => 'sekka12345']);
+$page = http("$BASE/dashboard/customer");
+ok('كارت «فعّل الإشعارات» في حساب العميل', str_contains($page['body'], 'data-push-card') && str_contains($page['body'], '<meta name="csrf"'));
+http("$BASE/dashboard/customer", [
+    '_csrf' => csrf($page['body']), 'do' => 'new_request', 'kind' => 'delivery',
+    'body' => 'محتاج حد يجيبلي طلب من الصيدلية.', 'zone_id' => '1',
+]);
+$tok = csrf($page['body']);
+ok('اشتراك بلينك مش https بيترفض', http("$BASE/push/sub", ['_csrf' => $tok, 'endpoint' => 'http://evil.test/x', 'p256dh' => 'x', 'auth' => 'y'])['code'] === 422);
+$ec = openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPENSSL_KEYTYPE_EC]);
+$d  = openssl_pkey_get_details($ec)['ec'];
+$b64u = fn($s) => rtrim(strtr(base64_encode($s), '+/', '-_'), '=');
+$ep = 'https://push.example.test/send/' . bin2hex(random_bytes(8));
+$r = http("$BASE/push/sub", ['_csrf' => $tok, 'endpoint' => $ep,
+    'p256dh' => $b64u("\x04" . str_pad($d['x'], 32, "\0", STR_PAD_LEFT) . str_pad($d['y'], 32, "\0", STR_PAD_LEFT)),
+    'auth' => $b64u(random_bytes(16))]);
+ok('اشتراك جهاز صحيح بيتسجّل', ($r['code'] === 200) && (json_decode($r['body'], true)['ok'] ?? false));
+ok('إلغاء الاشتراك شغّال', (json_decode(http("$BASE/push/unsub", ['_csrf' => $tok, 'endpoint' => $ep])['body'], true)['ok'] ?? false));
+http("$BASE/logout");
+
+$page = http("$BASE/login");
+http("$BASE/login", ['_csrf' => csrf($page['body']), 'phone' => $driverPhone, 'password' => 'sekka12345']);
+$poll = json_decode(http("$BASE/notif/poll")['body'], true);
+ok('السواق وصله «طلب جديد» على طول', str_contains((string) ($poll['last']['title'] ?? ''), 'طلب جديد') && ($poll['n'] ?? 0) > 0,
+   (string) ($poll['last']['title'] ?? 'مفيش'));
+http("$BASE/logout");
+
 @unlink($JAR);
 foreach ([$photo, $idimg, $lic, $pdf] as $f) @unlink($f);
 

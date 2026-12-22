@@ -45,8 +45,8 @@
       return ctx;
     }
 
-    function blip(freq, dur, type, vol, slideTo) {
-      if (!on) return;
+    function blip(freq, dur, type, vol, slideTo, force) {
+      if (!on && !force) return;
       var c = ensure();
       if (!c) return;
       var o = c.createOscillator(), g = c.createGain();
@@ -76,6 +76,13 @@
           case 'err':  blip(240, 0.18, 'sawtooth', 0.1, 150); break;
           case 'pop':  blip(900, 0.06, 'sine', 0.1, 1200); break;
         }
+      },
+      // رنّة الإشعارات: بتشتغل حتى لو أصوات اللمس مقفولة، لأن الإشعار مهم
+      chime: function () {
+        [[880, 0], [1175, 140], [1568, 280]].forEach(function (n) {
+          setTimeout(function () { blip(n[0], 0.22, 'sine', 0.2, null, true); }, n[1]);
+        });
+        setTimeout(function () { blip(1568, 0.35, 'triangle', 0.08, 1760, true); }, 420);
       }
     };
   })();
@@ -540,6 +547,177 @@
     if (Sound.isOn()) Sound.play('tap');
     document.removeEventListener('pointerdown', once);
   }, { once: true });
+
+
+  /* ── الإشعارات: الموبايل (Web Push) + رنّة جوّه التطبيق ───────
+     - كارت «فعّل الإشعارات» في الداش بورد بيطلب الإذن ويسجّل الجهاز.
+     - لو التطبيق مفتوح: بنسأل السيرفر كل شوية، ولو فيه جديد نرن ونبيّن تنبيه.
+     - على الآيفون: الإشعارات بتشتغل بس لما التطبيق يتضاف للشاشة الرئيسية. */
+  (function () {
+    var csrfMeta = $('meta[name="csrf"]');
+    if (!csrfMeta) return;                         // مش مسجّل دخول
+    var CSRF = csrfMeta.getAttribute('content');
+    var BASE = ($('meta[name="app-base"]') || {}).content || '/';
+    var api = function (p) { return BASE.replace(/\/?$/, '/') + p; };
+
+    var hasPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+    var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+
+    function post(path, data) {
+      var fd = new FormData();
+      fd.append('_csrf', CSRF);
+      Object.keys(data || {}).forEach(function (k) { fd.append(k, data[k]); });
+      return fetch(api(path), { method: 'POST', body: fd, credentials: 'same-origin', keepalive: true });
+    }
+    function keyBytes(b64) {
+      var pad = '='.repeat((4 - b64.length % 4) % 4);
+      var raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+      var out = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+      return out;
+    }
+    function sendSub(sub) {
+      var j = sub.toJSON();
+      return post('push/sub', { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth })
+        .then(function (r) { if (!r.ok) throw new Error('sub ' + r.status); return true; });
+    }
+    function subscribe() {
+      return navigator.serviceWorker.ready.then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (old) {
+          if (old) return old;
+          return fetch(api('push/key'), { credentials: 'same-origin' }).then(function (r) { return r.json(); })
+            .then(function (k) {
+              if (!k.key) throw new Error('nokey');
+              return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(k.key) });
+            });
+        });
+      }).then(sendSub);
+    }
+
+    /* الكارت */
+    var card = $('[data-push-card]');
+    function setState(state) {
+      if (!card) return;
+      card.hidden = false;
+      card.setAttribute('data-state', state);
+      $$('[data-push-show]', card).forEach(function (el) {
+        el.hidden = el.getAttribute('data-push-show').split(' ').indexOf(state) < 0;
+      });
+    }
+    function refreshCard() {
+      if (!card) return;
+      if (!hasPush) { setState(isIOS && !standalone ? 'ios' : 'nosupport'); return; }
+      if (Notification.permission === 'denied') { setState('denied'); return; }
+      if (Notification.permission !== 'granted') { setState('off'); return; }
+      navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); })
+        .then(function (s) { setState(s ? 'on' : 'off'); }).catch(function () { setState('off'); });
+    }
+
+    document.addEventListener('click', function (ev) {
+      var on = ev.target.closest && ev.target.closest('[data-push-on]');
+      var test = ev.target.closest && ev.target.closest('[data-push-test]');
+      var stop = ev.target.closest && ev.target.closest('[data-push-stop]');
+      var out = ev.target.closest && ev.target.closest('a[href$="/logout"], a[href="logout"]');
+      if (on) {
+        ev.preventDefault();
+        Sound.chime();                              // بيفك قفل الصوت كمان
+        on.disabled = true;
+        Notification.requestPermission().then(function (p) {
+          if (p !== 'granted') { refreshCard(); throw new Error('perm'); }
+          return subscribe();
+        }).then(function () {
+          setState('on');
+          toast('الإشعارات اشتغلت ✅', 'ok');
+          return post('push/test', {});
+        }).catch(function (e) {
+          if (String(e && e.message) !== 'perm') toast('مقدرناش نفعّل الإشعارات. جرّب تاني.', 'bad');
+        }).then(function () { on.disabled = false; });
+      } else if (test) {
+        ev.preventDefault();
+        test.disabled = true;
+        post('push/test', {}).then(function () { toast('بعتنالك إشعار تجربة 🔔', 'ok'); })
+          .then(function () { setTimeout(function () { test.disabled = false; }, 4000); });
+      } else if (stop) {
+        ev.preventDefault();
+        navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); })
+          .then(function (s) {
+            if (!s) return;
+            return post('push/unsub', { endpoint: s.endpoint }).then(function () { return s.unsubscribe(); });
+          }).then(function () { setState('off'); toast('الإشعارات اتقفلت على الجهاز ده.'); });
+      } else if (out && hasPush && Notification.permission === 'granted') {
+        // خروج: الجهاز ده ميستقبلش إشعارات الحساب ده تاني
+        ev.preventDefault();
+        var href = out.href;
+        navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); })
+          .then(function (s) { return s ? post('push/unsub', { endpoint: s.endpoint }) : null; })
+          .catch(function () {}).then(function () { location.href = href; });
+        setTimeout(function () { location.href = href; }, 1500);
+      }
+    });
+
+    // الإذن موجود؟ نربط الجهاز بالحساب الحالي بهدوء (مهم لو حد بدّل حسابات)
+    if (hasPush && Notification.permission === 'granted') {
+      refreshCard();
+      subscribe().catch(function () {}).then(refreshCard);
+    } else {
+      refreshCard();
+    }
+
+    /* الجرس + الرنّة */
+    var lastId = null;
+    try { lastId = sessionStorage.getItem('sekka-last-notif'); } catch (e) {}
+    function remember(id) { lastId = id; try { sessionStorage.setItem('sekka-last-notif', id); } catch (e) {} }
+    function setBell(n) {
+      var bell = $('.tb-btn.bell');
+      if (!bell) return;
+      var dot = $('.dot', bell);
+      if (!n) { if (dot) dot.remove(); return; }
+      if (!dot) { dot = document.createElement('i'); dot.className = 'dot'; bell.appendChild(dot); }
+      dot.textContent = n > 9 ? '9+' : String(n);
+      bell.classList.remove('ring'); void bell.offsetWidth; bell.classList.add('ring');
+    }
+    function announce(title, body) {
+      Sound.chime();
+      if (navigator.vibrate) { try { navigator.vibrate([120, 60, 120]); } catch (e) {} }
+      toast('🔔 ' + title + (body ? ' — ' + body : ''), 'ok');
+    }
+
+    var first = true;
+    function poll() {
+      if (document.hidden) return;
+      fetch(api('notif/poll'), { credentials: 'same-origin', cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d) return;
+          setBell(d.n);
+          var id = d.last && d.last.id;
+          if (id && id !== lastId) {
+            if ((!first || lastId !== null) && String(d.last.is_read) === '0') announce(d.last.title, d.last.body);
+            remember(id);
+          }
+          first = false;
+        }).catch(function () {});
+    }
+    poll();
+    setInterval(poll, 25000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) poll(); });
+
+    // إشعار وصل والتطبيق مفتوح
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', function (ev) {
+        var d = ev.data || {};
+        if (d.type === 'sekka-push') {
+          if (d.id && d.id === lastId) return;
+          if (d.id) remember(d.id);
+          announce(d.title, d.body);
+          setTimeout(poll, 400);
+        } else if (d.type === 'sekka-resub' && Notification.permission === 'granted') {
+          subscribe().catch(function () {});
+        }
+      });
+    }
+  })();
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

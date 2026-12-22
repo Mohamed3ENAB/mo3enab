@@ -121,6 +121,7 @@ ob_start(); ?>
     <a class="btn ghost" href="<?= url('') ?>"><?= icon('home', 16) ?> تصفّح الدليل</a>
     <a class="btn ghost" href="<?= url('logout') ?>"><?= icon('logout', 16) ?> خروج</a>
   </div>
+  <?= push_card('pending') ?>
 </main>
 <?php
 layout('تحت المراجعة', (string) ob_get_clean(), ['nav' => 'dashboard', 'bg' => 'account']);

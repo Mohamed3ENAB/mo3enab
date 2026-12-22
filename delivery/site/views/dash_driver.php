@@ -94,6 +94,8 @@ ob_start(); ?>
 
   <?= flash($msg, $err) ?>
 
+  <?= push_card('driver') ?>
+
   <!-- مفتاح التوفر — أهم زرار في الصفحة -->
   <section class="card avail <?= $live ? 'on' : 'off' ?>">
     <div class="av-txt">
