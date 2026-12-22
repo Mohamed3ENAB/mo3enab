@@ -254,6 +254,15 @@ $home = http("$BASE/")['body'];
 ok('السواق ظهر في الدليل بعد الموافقة', str_contains($home, 'سواق الاختبار'));
 ok('صورة السواق بتتقدّم', (bool) preg_match('/img\.php\?id=[a-f0-9]{32}/', $home));
 
+// تقييمين (٥ و٤ ← ٤٫٥): الداش بورد لازم تتحمّل تقييم كسر
+if (preg_match('#href="/p/([a-f0-9]{32})"#', $home, $pm)) {
+    foreach ([5, 4] as $sv) {
+        $pp = http("$BASE/p/{$pm[1]}");
+        http("$BASE/p/{$pm[1]}", ['_csrf' => csrf($pp['body']), 'do' => 'rate', 'stars' => (string) $sv, 'comment' => 'تمام']);
+    }
+}
+ok('التقييم اتسجّل (٤٫٥)', str_contains(http("$BASE/p/" . ($pm[1] ?? 'x'))['body'], '4.5'));
+
 // الصورة المربعة
 preg_match('/img\.php\?id=([a-f0-9]{32})/', $home, $m);
 $img = http("$BASE/img.php?id={$m[1]}");
@@ -296,6 +305,8 @@ $r = http("$BASE/dashboard/driver", ['_csrf' => csrf($page['body']), 'do' => 'av
 ok('التوفر بيتفتح', str_contains($r['body'], 'اسمك دلوقتي في المتاحين'));
 ok('السواق بقى في المتاحين', str_contains(http("$BASE/")['body'], 'متاح دلوقتي'));
 
+$dd = http("$BASE/dashboard/driver")['body'];
+ok('🔴 داش بورد السواق بتكمل للآخر حتى لو تقييمه كسر', str_contains($dd, 'طلبات مفتوحة دلوقتي') && str_contains($dd, 'MF.Enab'), mb_substr(trim(preg_replace('/\s+/u', ' ', strip_tags($dd))), -300));
 preg_match('/name="rid" value="([a-f0-9]{32})"/', $r['body'], $m);
 if (!empty($m[1])) {
     $page = http("$BASE/dashboard/driver");

@@ -31,6 +31,10 @@ Options -Indexes
   <FilesMatch "\.(css|js|svg|webp|png|jpg|woff2)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
+  # 🔴 السيرفس وركر والمانيفست لازم يتجددوا على طول — هما اللي بيشغّلوا الإشعارات والتحديثات
+  <FilesMatch "^(sw\.js|manifest\.webmanifest|offline\.html)$">
+    Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+  </FilesMatch>
 </IfModule>
 
 <IfModule mod_deflate.c>

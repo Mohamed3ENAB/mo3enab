@@ -728,7 +728,8 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       var base = document.querySelector('link[rel="manifest"]');
-      var swUrl = base ? base.getAttribute('href').replace('manifest.webmanifest', 'sw.js') : 'sw.js';
+      // ?v= بيتغيّر مع كل نسخة، فالموبايل ياخد السيرفس وركر الجديد حتى لو الـ CDN شايل القديم
+      var swUrl = (base && base.getAttribute('data-sw')) || (base ? base.getAttribute('href').replace('manifest.webmanifest', 'sw.js') : 'sw.js');
       navigator.serviceWorker.register(swUrl).catch(function () {});
     });
   }

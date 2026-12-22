@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-const ASSET_V = '13';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
+const ASSET_V = '14';   // بيتغيّر مع كل تحديث عشان الكاش ينضف
 
 /**
  * أيقونة من مجموعة Solar (CC BY 4.0 — 480 Design).
@@ -305,7 +305,9 @@ function hero_card(array $o): string {
 }
 
 /** رقم عملاق بخط YR Speed. */
-function big_num(string|int $value, string $label = '', string $unit = '', bool $xl = false): string {
+function big_num(string|int|float|null $value, string $label = '', string $unit = '', bool $xl = false): string {
+    if (is_float($value)) $value = rtrim(rtrim(number_format($value, 1, '.', ''), '0'), '.');
+    $value = (string) ($value ?? '—');
     // 🔴 YR Speed خط رياضي مايل: «1,850» بيتقري عادي، لكن رقم واحد لوحده («0» أو «1»)
     //    بيبقى شكل مجرّد من غير سياق. فالرقم اللي طوله خانة واحدة بيتكتب بـ Readex.
     $solo = mb_strlen((string) $value) === 1 ? ' solo' : '';
@@ -370,7 +372,7 @@ function layout(string $title, string $body, array $opts = []): void {
 <link rel="icon" href="<?= url('assets/icons/favicon.svg') ?>" type="image/svg+xml">
 <link rel="icon" href="<?= url('assets/icons/icon-32.png') ?>" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="<?= url('assets/icons/icon-180.png') ?>">
-<link rel="manifest" href="<?= url('manifest.webmanifest') ?>">
+<link rel="manifest" href="<?= url('manifest.webmanifest') ?>" data-sw="<?= e(url('sw.js?v=' . ASSET_V)) ?>">
 <meta name="app-base" content="<?= e(url('')) ?>">
 <?php if (current_user()): ?><meta name="csrf" content="<?= e(csrf_token()) ?>"><?php endif; ?>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -410,7 +412,10 @@ function page_head(string $title, string $sub = '', string $ic = '', string $kic
 }
 
 /** كارت رقم في الداش بورد. */
-function stat_card(string $label, string|int $value, string $ic, string $tone = ''): string {
+function stat_card(string $label, string|int|float|null $value, string $ic, string $tone = ''): string {
+    // التقييم بييجي كسر (4.7) — من غير ده الداش بورد كانت بتقف في النص
+    if (is_float($value)) $value = rtrim(rtrim(number_format($value, 1, '.', ''), '0'), '.');
+    $value = (string) ($value ?? '—');
     return '<div class="stat ' . e($tone) . '"><span class="st-ic">' . icon($ic, 20) . '</span>'
          . '<b class="st-v" data-count="' . e((string) $value) . '">' . e((string) $value) . '</b>'
          . '<span class="st-l">' . e($label) . '</span></div>';
